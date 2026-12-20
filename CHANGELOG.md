@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- Package a stock Unreal level as a Windows Development build. The workbench verifies a rendered frame in the packaged player and keeps logs outside the output.
+- Keep the editor game mode and Windows export as separate controls.
+- Replay all five supplied movement examples. Short taps account for the taller jump. The camera check now follows the moved gatepost.
+- Retry the Godot editor import once for a specific shutdown diagnostic. Keep both logs and stop on other errors.
+- Flag missed targets in the movement report. The trace remains an example input sequence, so a custom path can require different controls.
+
 ## 1.1.0
 
 First public Windows release.

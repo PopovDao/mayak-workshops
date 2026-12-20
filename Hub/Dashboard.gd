@@ -556,7 +556,7 @@ func draw_footer():
 	text=text.replace(base.replace("/","\\"),"Mayak").replace(base,"Mayak")
 	tx(70,893,text,15,GREEN if hover else MUTED,1050)
 	draw_circle(Vector2(1243,886),4.5,GREEN,true,-1,true)
-	tx(1258,892,"Mayak   ·   1.1",15,MUTED,196)
+	tx(1258,892,"Mayak   ·   1.2",15,MUTED,196)
 
 func draw_projects():
 	for idx in 4:
@@ -656,7 +656,8 @@ func draw_projects():
 		if engine==2 and native_editor:
 			btn("act:export",x,742,w,48,"Build for Windows","base","export","Export the last generated scene and test the game")
 		elif engine==3 and native_editor and s.get("native_scene",false):
-			btn("act:play-map",x,742,w,48,"Run Unreal map","base","play","Launch the saved map in game mode. Alt+F4 to close.")
+			btn("act:play-map",x,742,164,48,"Run map","base","play","Open the map in Unreal game mode. Alt+F4 exits.")
+			btn("act:export",x+174,742,164,48,"Build Win64","base","export","Package a Windows build of the saved map and check the first frame.")
 		else:
 			para(x,757,w-6,missing if not native_editor else "Your local editor creates the native scene.",15,GOLD if not native_editor else GREEN,3)
 	var line="WASD   ·   Space   ·   Shift   ·   RMB to look   ·   R to reset" if engine==1 else ("A and D   ·   Space to jump   ·   Shift to dash   ·   R to reset" if engine==0 else "Preview by Godot. Materials will look different in the target editor.")
@@ -795,9 +796,11 @@ func draw_modal():
 			var y=319+44*i
 			var value=terms[i][1]
 			tx(452,y,terms[i][0],17,MUTED,264)
-			tx(744,y,("Yes" if value else "Check") if value is bool else value,17,RED if value is bool and not value else GREEN,270,1,HORIZONTAL_ALIGNMENT_RIGHT)
+			tx(744,y,("Yes" if value else "Check") if value is bool else value,17,RED if value is bool and not value else (GOLD if i==3 and meta.get("all_targets")==false else GREEN),270,1,HORIZONTAL_ALIGNMENT_RIGHT)
 			row(452,y+14,1018,y+14)
-		para(452,561,562,"This input sequence follows the demo route. It may miss targets in a custom layout.",16,MUTED,4)
+		var note="This sequence tests the example. Check the path manually after changing a layout."
+		if meta.get("all_targets")==false:note="The replay missed a target. Try a different jump or route before changing the layout."
+		para(452,561,562,note,16,MUTED,4)
 		btn("here",448,637,262,49,"Report folder","base","folder")
 		btn("close",753,637,267,49,"Done","accent")
 		return
@@ -808,7 +811,10 @@ func draw_modal():
 	tx(454,335,title,31,FG,516,2)
 	var msg="Only this draft will close. Choose Back then Save version to keep your changes." if away else ("Output file\n"+last_path if modal=="built" else ("The exported game gets its own Builds folder. Mayak checks whether it launches." if engine<2 else "Close this project in the editor. Mayak will launch it and create a separate scene file. First import can take several minutes."))
 	if modal=="build_confirm" and build_action=="export":
-		msg="Close this project in Unity. Mayak exports your last saved generated scene, or creates one if needed. The first Windows build may take several minutes."
+		if engine==3:
+			msg="Save and close the map. Mayak packages a copy of the standard level with the flying camera, then checks it in a Windows player. Requires UE 5.9, Windows SDK and 8 GiB free. This can take several minutes."
+		else:
+			msg="Close this project in Unity. Mayak exports your last saved generated scene, or creates one if needed. The first Windows build may take several minutes."
 	para(456,405,555,msg,18,MUTED,6)
 	btn("close",452,560,196,51,"Back","base")
 	if away:btn("discard",678,560,334,51,"Discard draft","warn")

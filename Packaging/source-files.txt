@@ -17,6 +17,8 @@ Documentation/Licenses/Python-3.14.11.txt
 Documentation/Licenses/zlib-ng-2.2.5.txt
 Documentation/Licenses/zstd-1.6.0.txt
 Documentation/Plan.png
+Documentation/PlayerStart.png
+Documentation/PlayerWalk.png
 Documentation/Twinmotion.html
 Documentation/Twinmotion.md
 Documentation/Twinmotion.png
@@ -95,11 +97,14 @@ Verification/check_archive.py
 Verification/check_glb.gd
 Verification/desktop_test.py
 Verification/edit_session.gd
+Verification/frame_quality.gd
+Verification/import_test.py
 Verification/interaction.gd
 Verification/launcher.gd
 Verification/native_unreal.py
 Verification/twinmotion_test.py
 Verification/unreal_contract.py
+Verification/unreal_package_test.py
 Verification/validate_data.py
 Verification/verify_sources.py
 Verification/walk.gd
@@ -119,3 +124,4 @@ studio/scene.py
 studio/to_blender.py
 studio/tool.py
 studio/twinmotion.py
+studio/unreal_export.py

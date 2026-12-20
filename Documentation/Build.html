@@ -23,6 +23,7 @@ $env:MAYAK_TEMPLATES = 'C:\Tools\Godot\templates'
 <pre><code class="language-powershell">.\studio.cmd seed
 python.exe -B Verification\validate_data.py
 python.exe -B Verification\unreal_contract.py
+python.exe -B Verification\unreal_package_test.py
 python.exe -B Verification\twinmotion_test.py
 python.exe -B Verification\desktop_test.py
 .\studio.cmd test Ink
@@ -45,6 +46,10 @@ python.exe -B Verification\desktop_test.py
 <tr>
 <td>Unreal contract double</td>
 <td>Decision and transform logic without an editor</td>
+</tr>
+<tr>
+<td>Unreal staging checks</td>
+<td>File selection, startup and input settings, changes to source files, missing evidence and empty-frame rejection</td>
 </tr>
 <tr>
 <td>Twinmotion tests</td>
@@ -74,17 +79,19 @@ python.exe -B Verification\desktop_test.py
 .\studio.cmd build AtriumUnreal
 .\studio.cmd native-frame AtriumUnreal
 .\studio.cmd test-map AtriumUnreal
+# Optional Windows package with UE 5.9, Windows SDK and a working GPU
+.\studio.cmd export AtriumUnreal
 </code></pre>
 <p>A native check uses a new asymmetric scene. It exercises transforms, a conflicting edit, editor decisions, save and reload. It verifies that the source layout is unchanged. Unity also exercises undo and redo. A check is tied to the editor and adapter files on that machine. The status indicator is invalidated by relevant changes. A headless map startup cannot assess lighting, controls or play quality. Review the separate native frames and run <strong>Play</strong> or <strong>Run Unreal map</strong> as well.</p>
 <p>When editing the help pages, regenerate the companion HTML with <code>python.exe Packaging\render_help.py</code>. The helper requires <code>Markdown==3.3.6</code> in your development environment. Prebuilt HTML ships in the ZIP.</p>
 <h2 id="build-the-portable-zip">Build the portable ZIP</h2>
 <p>Use a full source checkout. <code>Packaging/source-files.txt</code> is the sorted allowlist for the distribution. Add new distributable files there explicitly. The builder checks all runtime downloads against SHA-256 values pinned in <a href="../Packaging/build_windows.py">build_windows.py</a>. The upstream export templates download is large. Allow several GiB for downloads and staging.</p>
 <pre><code class="language-powershell">python.exe -B Packaging\build_windows.py --cache &quot;$env:LOCALAPPDATA\MayakBuildCache&quot; --out dist --fetch
-Get-FileHash dist\Mayak-Workshops-1.1.0-windows-x64.zip -Algorithm SHA256
+Get-FileHash dist\Mayak-Workshops-1.2.0-windows-x64.zip -Algorithm SHA256
 Get-Content dist\SHA256SUMS.txt
 </code></pre>
 <p>For offline builds, place <code>godot-windows.zip</code>, <code>python-embed.zip</code> and <code>export-templates.tpz</code> in the cache with the exact expected hashes. Omit <code>--fetch</code>. You may replace the TPZ with <code>--template PATH</code> pointing to the matching extracted release template. Select a fresh output directory for every build.</p>
 <p>The builder exports the Godot front end in a clean directory, copies pinned runtimes and source files, writes <code>CONTENTS.sha256</code>, validates the ZIP and generates an external checksum. Use <a href="../Verification/check_archive.py">the release verification script</a> with the ZIP and the published checksum file before launching a downloaded copy.</p>
-<pre><code class="language-powershell">python.exe -B Verification\check_archive.py dist\Mayak-Workshops-1.1.0-windows-x64.zip dist\SHA256SUMS.txt
+<pre><code class="language-powershell">python.exe -B Verification\check_archive.py dist\Mayak-Workshops-1.2.0-windows-x64.zip dist\SHA256SUMS.txt
 </code></pre>
 <p>Extract to an empty folder and launch <code>Mayak.exe</code>. Test on a path with spaces and outside your source tree. Verify the two example games there. Check privacy before publishing a new release. <a href="../CONTRIBUTING.md">Contributing</a></p></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>

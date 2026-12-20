@@ -26,5 +26,9 @@ jobs:
         run: python -B Verification/validate_data.py
       - name: Exercise Unreal decision logic with a test double
         run: python -B Verification/unreal_contract.py
+      - name: Check editor import diagnostics
+        run: python -B Verification/import_test.py
+      - name: Check Unreal packaging boundaries without an editor
+        run: python -B Verification/unreal_package_test.py
       - name: Exercise the Twinmotion client with fixtures
         run: python -B Verification/twinmotion_test.py

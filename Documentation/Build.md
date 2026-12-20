@@ -27,6 +27,7 @@ Use a disposable checkout. Generated projects, reports and local settings are ig
 .\studio.cmd seed
 python.exe -B Verification\validate_data.py
 python.exe -B Verification\unreal_contract.py
+python.exe -B Verification\unreal_package_test.py
 python.exe -B Verification\twinmotion_test.py
 python.exe -B Verification\desktop_test.py
 .\studio.cmd test Ink
@@ -39,6 +40,7 @@ python.exe -B Verification\desktop_test.py
 | --- | --- |
 | Data tests | Template validation, coordinate inversion, operations, rejected inputs and immutable versions |
 | Unreal contract double | Decision and transform logic without an editor |
+| Unreal staging checks | File selection, startup and input settings, changes to source files, missing evidence and empty-frame rejection |
 | Twinmotion tests | Import rules, camera bounds and response handling using local fixtures |
 | Desktop test | Real controls, dragging, undo, revision creation, transfer and dialogs. The Twinmotion dialog uses a fixture. |
 | Movement and export commands | Input replay in Godot and fresh Windows exports with a startup check |
@@ -57,6 +59,8 @@ Close open instances of each test project. The first run may take several minute
 .\studio.cmd build AtriumUnreal
 .\studio.cmd native-frame AtriumUnreal
 .\studio.cmd test-map AtriumUnreal
+# Optional Windows package with UE 5.9, Windows SDK and a working GPU
+.\studio.cmd export AtriumUnreal
 ```
 
 A native check uses a new asymmetric scene. It exercises transforms, a conflicting edit, editor decisions, save and reload. It verifies that the source layout is unchanged. Unity also exercises undo and redo. A check is tied to the editor and adapter files on that machine. The status indicator is invalidated by relevant changes. A headless map startup cannot assess lighting, controls or play quality. Review the separate native frames and run **Play** or **Run Unreal map** as well.
@@ -69,7 +73,7 @@ Use a full source checkout. `Packaging/source-files.txt` is the sorted allowlist
 
 ```powershell
 python.exe -B Packaging\build_windows.py --cache "$env:LOCALAPPDATA\MayakBuildCache" --out dist --fetch
-Get-FileHash dist\Mayak-Workshops-1.1.0-windows-x64.zip -Algorithm SHA256
+Get-FileHash dist\Mayak-Workshops-1.2.0-windows-x64.zip -Algorithm SHA256
 Get-Content dist\SHA256SUMS.txt
 ```
 
@@ -78,7 +82,7 @@ For offline builds, place `godot-windows.zip`, `python-embed.zip` and `export-te
 The builder exports the Godot front end in a clean directory, copies pinned runtimes and source files, writes `CONTENTS.sha256`, validates the ZIP and generates an external checksum. Use [the release verification script](../Verification/check_archive.py) with the ZIP and the published checksum file before launching a downloaded copy.
 
 ```powershell
-python.exe -B Verification\check_archive.py dist\Mayak-Workshops-1.1.0-windows-x64.zip dist\SHA256SUMS.txt
+python.exe -B Verification\check_archive.py dist\Mayak-Workshops-1.2.0-windows-x64.zip dist\SHA256SUMS.txt
 ```
 
 Extract to an empty folder and launch `Mayak.exe`. Test on a path with spaces and outside your source tree. Verify the two example games there. Check privacy before publishing a new release. [Contributing](../CONTRIBUTING.md)

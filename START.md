@@ -8,6 +8,8 @@ Extract the entire portable archive to a short, writable local folder. Keep the 
 
 Return to the launcher and press **F6**. Move a block, then choose **Save version**. Play that copy and compare. Ctrl+Z undoes a draft edit. The original course stays available.
 
+To try the same layout using UE 5.9, select **Unreal Engine 5**, then **Create .umap**. Choose **Run map** or **Build Win64**. Read the [setup and controls](Templates/unreal/OPEN.md#build-a-windows-prototype) first.
+
 If you downloaded the source code, follow [Build and verification](Documentation/Build.md) first. For optional engine paths, see [Local settings](Documentation/Interface.md#local-settings).
 
 ## If you are an assistant

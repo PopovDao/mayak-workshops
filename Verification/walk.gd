@@ -65,17 +65,19 @@ func _physics_process(_dt):
 		path.append([ticks,snapped(at,.01),snapped(h,.01),a.is_on_floor(),scene.hud.collected])
 	if ticks>10 and ticks<357:
 		if d2 and scene.scenery:
-			var points=[3.85,7.23,13.39,17.25]
+			# Shorter taps compensate for the increased impulse of the low-pier example.
+			var boost=scene.jump>8.8
+			var points=[3.62 if boost else 3.85,7.23,13.39,17.25]
 			if phase<points.size() and at>=points[phase] and a.is_on_floor() and not inputs.get(KEY_SPACE,false):
 				key(KEY_SPACE,true)
 				phase+=1
 				beg=at
-			if at>=beg+2.42:
+			if at>=beg+(1.32 if boost else 2.42):
 				key(KEY_SPACE,false)
 			if at>24.4:key(KEY_D,false)
 		else:
 			if ticks==28 and (scene.scenery or scene.marks.is_empty()):key(KEY_SPACE,true)
-			if ticks==54:key(KEY_SPACE,false)
+			if ticks==(36 if scene.jump>8.8 else 54):key(KEY_SPACE,false)
 			if ticks==89 and (scene.scenery or scene.marks.is_empty()):key(KEY_SHIFT,true)
 			if ticks==95:key(KEY_SHIFT,false)
 			if at>15.64:key(KEY_D if d2 else KEY_W,false)
@@ -85,6 +87,8 @@ func _physics_process(_dt):
 	if ticks==354:
 		report["distance"]=at
 		report["markers"]=best
+		report["all_targets"]=best==scene.marks.size() if scene.marks.size()>0 else null
+		key(KEY_D if d2 else KEY_W,false)
 		report["route_height"]=max_height
 		report["timer"]=scene.hud.end_time
 		key(KEY_R,true)
@@ -104,9 +108,11 @@ func _physics_process(_dt):
 		mouse(145)
 	if ticks==435 and not d2:
 		report["camera_input"]=absf(scene.angle-scene.initial_angle)>.11
-		if scene.scenery:
-			# Reposition only after the route and input tests. Face a real wall.
-			scene.actor.position=Vector3(-2.75,.1,-7.4)
+		var post=scene.get_node_or_null("Layout/LeftPost")
+		if scene.scenery and post!=null:
+			# Only the post-route spring arm check places the actor directly.
+			report["wall_fixture"]=post.name
+			scene.actor.position=Vector3(post.position.x,.1,post.position.z-1.8)
 			scene.pivot.position=scene.actor.position+Vector3.UP*1.73
 			scene.angle=0
 	if ticks==465:
@@ -114,7 +120,7 @@ func _physics_process(_dt):
 		report["dash"]=dashed
 		report["ground"]=floor_seen
 		report["path"]=path
-		if not d2 and scene.scenery:
+		if report.has("wall_fixture"):
 			report["wall_distance"]=scene.spring.get_hit_length()
 			report["camera_wall"]=scene.spring.get_hit_length() < 2.0
 		print("MAYAK_WALK ",JSON.stringify(report))

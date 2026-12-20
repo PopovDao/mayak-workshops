@@ -36,7 +36,7 @@ The desktop status **Editor found** means a binary was located. A completed Unit
 | `fork Atrium Wide --file Examples\widen.json` | Create an independent project. Use `--expected` with the source hash for reviewed changes. |
 | `new-from godot3d Fresh layout.json` | Create a managed project from a portable scene file. |
 | `play Atrium`, `capture Atrium --clean` | Run the Godot template or capture a Godot frame. Unity and Unreal use a separate Godot preview for these two commands. |
-| `test Atrium` | Replay inputs and inspect the resulting movement report. |
+| `test Atrium` | Replay example inputs and inspect `all_targets`, marker counts, jump, dash and reset. An empty course returns null for `all_targets`. Try your own input on custom routes. |
 | `editor Course`, `folder Course` | Open a trusted project in its editor or reveal its folder. |
 | `build Course` | Export and start a Godot Windows player, generate a Unity scene, or generate an Unreal map according to the target. |
 | `export AtriumUnity` | Build a Windows player from the latest generated Unity scene and run a 60-frame headless test. Godot also accepts export. |
@@ -44,6 +44,7 @@ The desktop status **Editor found** means a binary was located. A completed Unit
 | `native-check unity`, `native-check unreal` | Exercise an actual editor with a new disposable project. No existing project is used. |
 | `play-map AtriumUnreal` | Start the saved level using Unreal Editor in game mode. Use Alt+F4 to close. |
 | `test-map AtriumUnreal` | Check map startup headlessly. This does not render a frame. |
+| `export AtriumUnreal` | [Package the last saved standard map](../Templates/unreal/OPEN.md) into a new Windows Development player. Check startup and a rendered frame. The editor, SDK and a working GPU are required. |
 | `live Course` | Read the latest explicit editor snapshot and compare it with the source. |
 | `blender Atrium` | Export a static layout to Blender and GLB, with mesh counts and a verification report. |
 | `twinmotion Atrium` | Prepare a verified static GLB and report the optional editor path. No import occurs. |

@@ -15,6 +15,9 @@ def studio_version():
         h.update(bytes.fromhex(filehash(f)))
     return h.hexdigest()[:16]
 
+def engine_errors(out):
+    return [l for l in out.splitlines() if re.search(r"(?:^|\s)(?:ERROR|SCRIPT ERROR|FATAL|Parse Error|Failed to load)\s*:",l,re.I)]
+
 def record(args,p,log,limit=160,verdict=True):
     log.parent.mkdir(parents=True,exist_ok=True)
     editor_log=next((Path(str(a).split("=",1)[1]) for a in args if str(a).startswith("-abslog=")),log)
@@ -27,7 +30,7 @@ def record(args,p,log,limit=160,verdict=True):
         raise ValueError("Timed out. "+str(editor_log if editor_log.is_file() else log)) from ex
     out=res.stdout.decode("utf8","replace")
     save(log,out)
-    bad=[l for l in out.splitlines() if re.search(r"(?:^|\s)(?:ERROR|SCRIPT ERROR|FATAL|Parse Error|Failed to load)\s*:",l,re.I)]
+    bad=engine_errors(out)
     if res.returncode or verdict and bad:
         raise ValueError("Engine error. "+(bad[0][:190] if bad else str(res.returncode))+" • "+str(editor_log if editor_log.is_file() else log))
     return out
@@ -58,13 +61,29 @@ def available(engine):
     require(path is not None,"Editor "+pj.LABELS[engine]+" was not found. You can still open the project folder and preview its layout in Godot")
     return path
 
+def import_editor(common,folder,log):
+    """Allow one longer scan only for the precise EditorNode shutdown diagnostic."""
+    args=common+["--editor","--quit-after","60","--max-fps","60"]
+    # record still stops on timeout and non-zero exit. Read this exact process output.
+    out=record(args,folder,log,verdict=False)
+    errors=engine_errors(out)
+    if not errors:
+        return
+    if (len(errors)==1 and errors[0].strip()=='ERROR: Parameter "singleton" is null.'
+            and 'at: is_cmdline_mode (editor/editor_node.cpp:' in out
+            and 'loading_editor_layout' in out):
+        record(common+["--editor","--quit-after","180","--max-fps","60"],
+               folder,log.with_suffix(".retry.log"))
+        return
+    raise ValueError("Engine error. "+errors[0][:190]+" • "+str(log))
+
 def gd_import(folder,refresh=False):
     exe=available("godot3d")
     if refresh or not (folder/'.godot/imported').exists() or not (folder/'art/GolosText.ttf.import').exists():
         log=BASE/"Cache"/"Logs"/(folder.name+"_import.log")
         # Step the editor through startup. Immediate --import exit can race EditorNode shutdown.
         common=[exe,"--headless","--path",folder,"--audio-driver","Dummy"]
-        record(common+["--editor","--quit-after","60","--max-fps","60"],folder,log)
+        import_editor(common,folder,log)
         files=[folder/"art/GolosText.ttf",folder/"art/Alegreya.ttf",folder/"art/mark.svg"]
         files.extend(x for x in (folder/"models").glob("*") if x.suffix in (".glb",".png"))
         def complete():
@@ -179,7 +198,10 @@ def export_windows(name):
     target=meta["target"]
     if target.startswith("godot"):
         return build(name)
-    require(target=="unity","Use the editor to package this engine's game")
+    if target=="unreal":
+        from unreal_export import package
+        return package(p,available(target),available("godot3d"),unique(name+"_Win64"),record)
+    require(target=="unity","Unsupported export target")
     exe=available(target)
     require(not (p/"Temp/UnityLockfile").exists(),"Close this Unity project before exporting")
     require((p/"Assets/Mayak/Editor/MayakPlayer.cs").is_file(),"Make a new variant to use the current Unity exporter")

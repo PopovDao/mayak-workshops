@@ -66,6 +66,23 @@ func check():
 	await click(1370,176)
 	proof["unreal"]=ui.engine==3
 	await snap("unreal")
+	# Exercise both Unreal actions without opening an editor or cooking a game.
+	var previous_ready=ui.state.editors.unreal.found
+	var previous_scene=ui.selection.get("native_scene",false)
+	ui.state.editors.unreal.found=true
+	ui.selection["native_scene"]=true
+	ui.queue_redraw()
+	await process_frame
+	await process_frame
+	await snap("unreal_ready")
+	await click(1354,765)
+	proof["package_unreal"]=ui.modal=="build_confirm" and ui.build_action=="export"
+	await snap("unreal_export")
+	await click(513,581)
+	proof["cancel_package"]=ui.modal==""
+	ui.state.editors.unreal.found=previous_ready
+	ui.selection["native_scene"]=previous_scene
+	ui.queue_redraw()
 	await click(877,170)
 	proof["unity"]=ui.engine==2
 	await snap("unity")

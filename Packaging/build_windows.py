@@ -17,7 +17,7 @@ import urllib.request
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 STEM = f"Mayak-Workshops-{VERSION}-windows-x64"
 FOLDER = "Mayak-Workshops"
 GODOT = "Godot_v4.7.2-stable_win64"
