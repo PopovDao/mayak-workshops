@@ -1,0 +1,5 @@
+[
+  {"op":"scene","values":{"theme":"night","movement":{"speed":6.2,"jump":9.5}}},
+  {"op":"add","kind":"lamp","id":"LanternOne","values":{"position":[-1.9,1.8,-4],"size":[0.5,0.8,0.5],"color":"68E7FA"}},
+  {"op":"clone","id":"LanternOne","as":"LanternTwo","values":{"position":[1.9,1.8,-4]}}
+]

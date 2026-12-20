@@ -1,0 +1,63 @@
+@font-face{font-family:Golos;src:url(../Hub/art/GolosText.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(../Hub/art/Alegreya.ttf) format("truetype");font-weight:400 900;font-display:swap}
+:root{color-scheme:dark;--ink:#ecf1eb;--muted:#a7b9c7;--bg:#101821;--panel:#17232e;--mint:#87d6be;--line:#32424d;--gold:#ffca78;--sans:Golos,Segoe UI,sans-serif;--serif:Alegreya,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-wrap:anywhere}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover,a:focus{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+header{border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1130px,91%);margin:auto}
+nav,.group,footer,.legend{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap}
+nav{padding:21px 0}
+nav a{font-size:.9em;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:13px;font:29px/1 var(--serif)}
+.brand img{height:42px;width:42px}
+.brand b{font-weight:560}
+main{padding:38px 0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,87px);align-items:center;padding:30px 0 61px}
+h1,h2{font-family:var(--serif);font-weight:560;line-height:1.04;margin:12px 0 22px}
+h1{font-size:clamp(48px,6vw,83px);letter-spacing:-.033em;max-width:16ch;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,51px);letter-spacing:-.017em;margin:5px 0 22px}
+h3{font-weight:550;font-size:1.24rem;margin:20px 0 8px}
+p{max-width:72ch;margin:0 0 17px}
+.intro p,li,.fine,footer,p.hint,figcaption{color:var(--muted)}
+b,strong,li strong{color:var(--ink)}
+small,.kicker{font-size:.75rem;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;font-weight:600}
+figcaption,.fine,.hint,footer{font-size:.91rem}
+ol,ul{padding-left:1.45em}
+li{padding-left:.4em;margin-bottom:12px}
+li::marker{color:var(--gold)}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;border-radius:8px;height:auto}
+figcaption{margin:.8rem 0}
+section{border-top:1px solid var(--line);padding:48px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid>*{min-width:0}
+section img{border:1px solid var(--line)}
+.button{background:var(--gold);color:var(--bg);font-weight:550;padding:10px 20px;display:inline-block;text-decoration:none;border-radius:6px;margin-top:10px}
+.button:hover,.button:focus{background:var(--mint);color:var(--bg)}
+kbd{border:1px solid #577183;background:#1d2c38;box-shadow:0 2px 0 #40515e;color:var(--ink);padding:2px 6px;border-radius:4px;font:500 .82em var(--sans);white-space:nowrap}
+code,pre{font: .93em/1.65 Consolas,monospace}
+code{color:var(--gold)}
+pre{margin:1.15rem 0;padding:18px;background:#09121a;color:#c4e9da;border:1px solid var(--line);border-radius:8px;overflow-x:auto;tab-size:4;white-space:pre}
+pre code{color:inherit}
+table{width:100%;border-collapse:collapse;line-height:1.4;font-size:.96rem}
+td,th{text-align:left;vertical-align:top;padding:.95rem .65rem;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-weight:540}
+td:first-child{min-width:95px}
+.scroller{overflow-x:auto}
+.compare{position:relative;overflow:hidden;border-radius:7px}
+.compare img{border-radius:0;border:none}
+.compare img:nth-child(2){position:absolute;left:0;top:0;clip-path:inset(0 0 0 var(--split,50%))}
+.compare::after{position:absolute;top:0;bottom:0;left:var(--split,50%);content:'';width:2px;background:#fff2cf;pointer-events:none}
+input[type=range]{display:block;accent-color:var(--gold);width:100%;cursor:ew-resize;margin:20px 0 13px}
+.legend{font-size:.85rem;letter-spacing:.08em;color:var(--muted)}
+footer{padding:22px 0 45px;border-top:1px solid var(--line)}
+.reference{max-width:965px;overflow-wrap:anywhere}.reference img{max-width:100%;height:auto;border-radius:14px}
+.reference h1{font-size:clamp(48px,6vw,70px)}
+.reference h2{font-size:40px;margin-top:55px;padding-top:28px;border-top:1px solid var(--line)}
+.reference h3{color:var(--mint);margin-top:35px}
+.reference td code{word-break:normal}
+.reference a[href$=".md"]{overflow-wrap:anywhere}
+@media(max-width:810px){.intro,.grid{grid-template-columns:1fr;gap:20px}nav{gap:20px}.group{gap:17px}main{padding:15px 0}body{font-size:16px}section{padding:31px 0}.intro{padding:26px 0}h1{font-size:53px}}

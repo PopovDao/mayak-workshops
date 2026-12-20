@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First project · Mayak Workshops</title><link rel="icon" href="Hub/art/mark.svg"><link rel="stylesheet" href="Documentation/guide.css"></head>
+<body>
+<header><nav><a class="brand" href="Guide.html"><img src="Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group">
+<a href="#first">First project</a><a href="#gate">Gate experiment</a><a href="#engines">Engines</a><a href="Documentation/Interface.html">Reference ↗</a></div></nav></header>
+<main>
+<div class="intro">
+<div><small>Field guide &nbsp; / &nbsp; 1.1</small><h1>How wide should a gate be?</h1>
+<p>Run a short course. Move the stonework, build a second version and feel the difference on your next run.</p>
+<a class="button" href="#first">Start with Sun Gate ↓</a></div>
+<figure><img src="Hub/art/g3.png" alt="A small guide faces a sunlit gate between two rows of columns."><figcaption>Sun Gate &nbsp; / &nbsp; Godot 3D game camera</figcaption></figure>
+</div>
+<section id="first"><div class="kicker">01 &nbsp; / &nbsp; Play</div><h2>Get a feel for the space</h2>
+<div class="grid"><div>
+<ol>
+<li><strong>Open Mayak.exe.</strong> Keep the extracted folder in a writable location. The first launch creates four example projects.</li>
+<li><strong>Choose Godot 3D → Sun Gate.</strong> Press <kbd>F5</kbd> to start. Run down the center and collect the lights. Try a second run along the pillars.</li>
+<li><strong>Press <kbd>Esc</kbd> to return.</strong> Choose Godot 2D to try the rooftop route. The two templates use the same jump, dash and reset controls.</li>
+</ol>
+<p class="hint">The portable package includes Godot. A source checkout needs <a href="Documentation/Build.html">its own setup</a>.</p>
+</div>
+<div><table><thead><tr><th>Input</th><th>Result</th></tr></thead><tbody>
+<tr><td>WASD</td><td>Move in 3D. Use A and D in 2D.</td></tr>
+<tr><td>Right drag</td><td>Turn the camera in Godot 3D.</td></tr>
+<tr><td>Space / Shift</td><td>Jump / dash</td></tr>
+<tr><td>R / F1</td><td>Reset / toggle Godot hints</td></tr>
+<tr><td>F6</td><td>Edit the selected plan in Mayak.</td></tr>
+</tbody></table></div></div></section>
+<section><div class="kicker">02 &nbsp; / &nbsp; Edit</div><h2>Move one thing first</h2>
+<div class="grid"><figure><img src="Documentation/Plan.png" alt="Mayak plan view with named objects, the movement grid and object properties."><figcaption>The source stays available when you save a version.</figcaption></figure>
+<div><p>In the project list choose <strong>Edit plan</strong>. Click a block and move it. Drag with the right button to pan and use the wheel to zoom. Hold <kbd>Alt</kbd> for free movement. <kbd>Ctrl</kbd> + <kbd>Z</kbd> reverses the last edit.</p>
+<p>Choose <strong>Save version</strong>. Open the new copy and try reaching the same light. When the route feels good, keep that copy as your starting point.</p>
+<p class="hint">Changes to the existing named objects can also go to the editor for review. Use a new version for structural changes.</p></div></div></section>
+<section id="gate"><div class="kicker">03 &nbsp; / &nbsp; Compare</div><h2>Widen the entrance</h2>
+<p>Move the slider to compare the original gate with the ten changes in <a href="Examples/widen.json">widen.json</a>. The two posts, bases, crowns and lamps move outward. The two top beams grow to fit.</p>
+<figure><div class="compare" id="compare">
+<img src="Documentation/GateBefore.png" alt="Original narrow opening in Godot.">
+<img src="Documentation/GateAfter.png" alt="Same camera and level, with the gate widened.">
+</div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Portion of the original gate visible">
+<div class="legend"><span>ORIGINAL</span><span>WIDER GATE</span></div></figure>
+<h3>Try the exact edit in PowerShell</h3><p>Open a terminal in the folder containing studio.cmd. Read the proposed changes before running the last two commands.</p>
+<pre><code>.\studio.cmd seed
+$plan = .\studio.cmd plan Atrium --file Examples\widen.json | ConvertFrom-Json
+$plan.diff.edited
+.\studio.cmd fork Atrium WideGate --file Examples\widen.json --expected $plan.base_hash
+.\studio.cmd play WideGate</code></pre>
+<p class="hint">Choose a different project ID if WideGate already exists. The revision check stops a write if the original layout changed after review.</p></section>
+<section id="engines"><div class="kicker">04 &nbsp; / &nbsp; Transfer</div><h2>Open the same plan in another engine</h2>
+<div class="grid">
+<div><h3>Unity 6</h3><p>Choose Unity 6 → Sun Gate. Close this project in the editor, select <strong>Create .unity</strong> and then <strong>Open editor</strong>. Open the scene in Assets/Mayak/Generated. Press Play to control the guide. See the <a href="Templates/unity/OPEN.md">Unity instructions</a>.</p></div>
+<div><h3>Unreal Engine 5</h3><p>Choose Unreal Engine 5 → Sun Gate. Use <strong>Create .umap</strong>, then <strong>Open editor</strong>. Look under Content/Mayak/Maps. The template creates a level with lights, a camera and a Player Start. See the <a href="Templates/unreal/OPEN.md">Unreal instructions</a>.</p></div>
+</div>
+<p>For a hand-edited scene, save in its native editor and take a Mayak snapshot. In the launcher choose <strong>New version</strong>, select a 3D target and enable <strong>Use the latest editor snapshot</strong>.</p>
+<p class="hint">A preview in Godot lets you test the layout without another editor. Native scene creation needs the selected engine. Materials, custom code and character rigs are specific to each project.</p></section>
+<section><div class="kicker">05 &nbsp; / &nbsp; Light study</div>
+<h2>Check the same gate at sunset</h2><p>Choose <strong>Blender &amp; GLB</strong> to prepare a static layout. When Twinmotion is installed, choose <strong>Twinmotion</strong> for manual import or a live review in a fresh starter scene.</p>
+<figure><img src="Documentation/Twinmotion.png" alt="Sun Gate in low evening light inside Twinmotion" style="max-width:100%;height:auto;border-radius:14px"></figure>
+<p><a href="Documentation/Twinmotion.html">Twinmotion setup and the Datasmith workflow →</a></p></section>
+<section><div class="kicker">06 &nbsp; / &nbsp; Collaborate</div><h2>Ask for a change you can review</h2>
+<p>On the AI access page, copy the local settings for your client after completing the <a href="Documentation/Interface.html#optional-mcp-setup">optional MCP setup</a>. Try a precise, bounded request.</p>
+<p><strong>“Read Atrium. Suggest a gate wide enough for two players to pass side by side. Show me the exact objects that would move, and wait for me to decide before you write anything.”</strong></p>
+<p class="hint">The connected client can send project data to a model provider. Keep sensitive projects separate. The desktop tools work without an AI client.</p>
+<a class="button" href="Documentation/Interface.html">Open the reference →</a></section>
+</main>
+<footer><span>Mayak Workshops &nbsp; · &nbsp; Offline guide</span><div class="group"><a href="THIRD_PARTY_NOTICES.md">Credits</a><a href="LICENSE">License</a><a href="#first">Back to start ↑</a></div></footer>
+<script>const split=document.getElementById("split");function move(){document.getElementById("compare").style.setProperty("--split",split.value+"%")}split.addEventListener("input",move);move()</script>
+</body></html>

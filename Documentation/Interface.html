@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command reference · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="guide.css"></head><body>
+<header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group"><a href="#local-settings">Settings</a><a href="#working-with-projects">Projects</a><a href="#coordinate-contract">Coordinates</a><a href="#optional-mcp-setup">MCP</a></div></nav></header>
+<main class="reference"><h1 id="commands-scene-data-and-ai-clients">Commands, scene data and AI clients</h1>
+<p><a href="../Guide.html">Start here</a> · <a href="../Examples/widen.json">Gate example</a> · <a href="Build.html">Build and verification</a></p>
+<p>Commands below use PowerShell in the workshop root. The portable app includes the interpreter used by <code>studio.cmd</code>. The optional MCP server uses a separate, standard Python environment. A command prints a JSON result on standard output. An error returns a nonzero exit code and a JSON error when available. Run <code>.\studio.cmd COMMAND --help</code> for exact arguments.</p>
+<h2 id="local-settings">Local settings</h2>
+<p>For a portable installation, keep Runtime next to Mayak.exe. Mayak also looks in standard Unity and Epic installation directories and checks local Epic installation records. Choose an exact Editor binary if several installations are available. Set an environment variable for the current process or put paths in <code>mayak.local.json</code> at the root. Relative paths in this file resolve from the workshop. Environment variables take precedence.</p>
+<pre><code class="language-json">{
+  &quot;MAYAK_GODOT&quot;: &quot;Runtime/Godot/Godot_v4.7.2-stable_win64_console.exe&quot;,
+  &quot;MAYAK_TEMPLATES&quot;: &quot;Runtime/Templates&quot;,
+  &quot;MAYAK_UNITY&quot;: &quot;C:/Program Files/Unity/Hub/Editor/6000.3.31f1/Editor/Unity.exe&quot;,
+  &quot;MAYAK_UNREAL&quot;: &quot;C:/Program Files/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe&quot;,
+  &quot;MAYAK_BLENDER&quot;: &quot;C:/Program Files/Blender Foundation/Blender 5.2/blender.exe&quot;,
+  &quot;MAYAK_TWINMOTION&quot;: &quot;C:/Program Files/Epic Games/Twinmotion2027.1/Twinmotion/Binaries/Win64/TwinmotionCookedEditor-Win64-Shipping.exe&quot;
+}
+</code></pre>
+<p>Remove entries for tools you do not have. Use the Godot Standard console executable on Windows. <code>MAYAK_TEMPLATES</code> is a <strong>directory</strong> containing <code>windows_release_x86_64.exe</code>. Choose matching editor and template versions. Only use trusted installations. Refresh the Projects page after editing the file. The dashboard reuses a successful Godot version check while the executable paths, sizes and timestamps stay unchanged. Run the status command to force a fresh version check.</p>
+<p>The desktop status <strong>Editor found</strong> means a binary was located. A completed Unity or Unreal round trip produces <strong>Scene test passed</strong> for that editor and implementation. Changing the adapter, adapter test, or editor executable invalidates that evidence. The version under a Godot card comes from its version command. Checks and logs remain local.</p>
+<h2 id="working-with-projects">Working with projects</h2>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Command after <code>studio.cmd</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code>, <code>list</code>, <code>library</code></td>
+<td>Inspect editor availability, managed projects and catalogued assets.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>Add any missing examples. Keep existing IDs.</td>
+</tr>
+<tr>
+<td><code>create godot3d Course --template measure</code></td>
+<td>Make a ruler scene. Targets are godot2d, godot3d, unity and unreal. Templates are blank, measure and sample.</td>
+</tr>
+<tr>
+<td><code>inspect Course</code>, <code>check Course</code></td>
+<td>Read a layout and hash, or verify placement, descriptor and asset checks.</td>
+</tr>
+<tr>
+<td><code>scan "C:\Games\Example"</code></td>
+<td>Inventory an existing project. This local command does not import or execute the game.</td>
+</tr>
+<tr>
+<td><code>plan Atrium --file Examples\widen.json</code></td>
+<td>Validate an edit and show its diff and warnings.</td>
+</tr>
+<tr>
+<td><code>fork Atrium Wide --file Examples\widen.json</code></td>
+<td>Create an independent project. Use <code>--expected</code> with the source hash for reviewed changes.</td>
+</tr>
+<tr>
+<td><code>new-from godot3d Fresh layout.json</code></td>
+<td>Create a managed project from a portable scene file.</td>
+</tr>
+<tr>
+<td><code>play Atrium</code>, <code>capture Atrium --clean</code></td>
+<td>Run the Godot template or capture a Godot frame. Unity and Unreal use a separate Godot preview for these two commands.</td>
+</tr>
+<tr>
+<td><code>test Atrium</code></td>
+<td>Replay inputs and inspect the resulting movement report.</td>
+</tr>
+<tr>
+<td><code>editor Course</code>, <code>folder Course</code></td>
+<td>Open a trusted project in its editor or reveal its folder.</td>
+</tr>
+<tr>
+<td><code>build Course</code></td>
+<td>Export and start a Godot Windows player, generate a Unity scene, or generate an Unreal map according to the target.</td>
+</tr>
+<tr>
+<td><code>export AtriumUnity</code></td>
+<td>Build a Windows player from the latest generated Unity scene and run a 60-frame headless test. Godot also accepts export.</td>
+</tr>
+<tr>
+<td><code>native-frame AtriumUnity</code></td>
+<td>Capture the camera of the last generated scene in the target editor. Create and save the scene first.</td>
+</tr>
+<tr>
+<td><code>native-check unity</code>, <code>native-check unreal</code></td>
+<td>Exercise an actual editor with a new disposable project. No existing project is used.</td>
+</tr>
+<tr>
+<td><code>play-map AtriumUnreal</code></td>
+<td>Start the saved level using Unreal Editor in game mode. Use Alt+F4 to close.</td>
+</tr>
+<tr>
+<td><code>test-map AtriumUnreal</code></td>
+<td>Check map startup headlessly. This does not render a frame.</td>
+</tr>
+<tr>
+<td><code>live Course</code></td>
+<td>Read the latest explicit editor snapshot and compare it with the source.</td>
+</tr>
+<tr>
+<td><code>blender Atrium</code></td>
+<td>Export a static layout to Blender and GLB, with mesh counts and a verification report.</td>
+</tr>
+<tr>
+<td><code>twinmotion Atrium</code></td>
+<td>Prepare a verified static GLB and report the optional editor path. No import occurs.</td>
+</tr>
+<tr>
+<td><code>tm-status</code></td>
+<td>Check the running Twinmotion server and whether a starter scene is open.</td>
+</tr>
+<tr>
+<td><code>tm-import PATH --starter</code></td>
+<td>Bring a generated Layout.glb into the active Twinmotion starter, frame it and save a screenshot.</td>
+</tr>
+<tr>
+<td><code>tm-frame PATH</code></td>
+<td>Capture the current view for an already imported GLB.</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="Twinmotion.html">Twinmotion review</a> before using a live import. The built-in Twinmotion MCP server and the Mayak stdio server are separate. Set the environment variable <code>MAYAK_TM_PORT</code> only if your Twinmotion settings use a different local port.</p>
+<p>Batch commands require that the selected project be closed in its editor. They run local code from the project. Use them only on trusted workshop folders. A build is written to a new subdirectory under Builds. Open <a href="../Templates/unity/OPEN.md">Unity instructions</a> or <a href="../Templates/unreal/OPEN.md">Unreal instructions</a> for each editor's controls.</p>
+<h3 id="try-a-revision-without-overwriting-anything">Try a revision without overwriting anything</h3>
+<pre><code class="language-powershell">.\studio.cmd seed
+$source = .\studio.cmd inspect Atrium | ConvertFrom-Json
+$review = .\studio.cmd plan Atrium --file Examples\widen.json | ConvertFrom-Json
+$review.diff.edited
+.\studio.cmd fork Atrium WideGate --file Examples\widen.json --expected $review.base_hash
+.\studio.cmd test WideGate
+.\studio.cmd fork WideGate NightGate --file Examples\twilight.json
+.\studio.cmd fork Ink ShortHop --file Examples\steps.json
+</code></pre>
+<p>A project ID starts with an ASCII letter. Use up to 55 letters, digits, underscores or hyphens. Titles may contain Unicode. Existing IDs and reserved Windows device names are rejected. Choose a fresh ID for every version.</p>
+<h3 id="review-inside-a-native-editor">Review inside a native editor</h3>
+<p>Open the target scene, inspect the diff and explicitly queue it.</p>
+<pre><code class="language-powershell">$plan = .\studio.cmd plan Atrium --file Examples\widen.json | ConvertFrom-Json
+$plan.diff
+.\studio.cmd offer Atrium --file Examples\widen.json --expected $plan.base_hash
+</code></pre>
+<p>Review the proposal in the <strong>Mayak</strong> dock in Godot or use <strong>Mayak → 3 Review proposal</strong> in Unity or Unreal. Only position, size and yaw changes on existing named objects are available for live review. Change a Unity or Unreal spawn capsule's size in a new variant. One pending offer is allowed per project. If a target has changed by hand, inspect it before deciding to decline, undo your edit, or make a new version from a snapshot. Save the scene after applying. An undo in the editor does not rewrite the original layout or resubmit the proposal.</p>
+<p>Take a snapshot from the editor. Check the snapshot time and any unsupported edits. Then create a new project from it.</p>
+<pre><code class="language-powershell">.\studio.cmd live Atrium
+.\studio.cmd fork Atrium IntoUnity --target unity --live
+.\studio.cmd build IntoUnity
+.\studio.cmd native-frame IntoUnity
+</code></pre>
+<p>A source hash protects the layout document. The editor also checks its actual transforms before an edit. A snapshot captures a point in time. Newer manual changes require a fresh snapshot. Keep backups or version control for work you care about.</p>
+<h2 id="coordinate-contract">Coordinate contract</h2>
+<p>The portable 3D layout is in meters with +X right, +Y up and +Z forward. Yaw is in degrees. Position is the object center except for the spawn, which starts at the feet. Dimensions are full extents. The editor adapter converts primitive scaling and the Unreal Player Start capsule offset. Keep parents unscaled, objects upright and IDs intact.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Position from (x, y, z)</th>
+<th>Full size from (w, h, d)</th>
+<th>Rotation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Godot 2D</td>
+<td>(64x, −64y) pixels</td>
+<td>(64w, 64h) pixels</td>
+<td>yaw</td>
+</tr>
+<tr>
+<td>Godot 3D</td>
+<td>(x, y, −z)</td>
+<td>(w, h, d)</td>
+<td>−yaw</td>
+</tr>
+<tr>
+<td>Unity</td>
+<td>(x, y, z)</td>
+<td>(w, h, d)</td>
+<td>yaw</td>
+</tr>
+<tr>
+<td>Unreal</td>
+<td>(100z, 100x, 100y) cm</td>
+<td>(100d, 100w, 100h) cm</td>
+<td>yaw</td>
+</tr>
+</tbody>
+</table></div>
+<p>Portable scenes use version 1, one spawn and at most 500 items. Types include box, pillar, lamp, mark, spawn, mesh and sprite. Object IDs are unique, begin with a letter and use up to 48 ASCII letters, digits and underscores. A batch contains 1–256 edits. The examples cover <code>set</code>, <code>scene</code>, <code>add</code> and <code>clone</code>. To remove a part in a new version, use <code>{"op":"remove","id":"LanternOne"}</code>. Movement includes speed, jump, gravity and dash. Themes are dawn, dusk and night. The amount of visual detail depends on the target.</p>
+<p>A 2D side view stays 2D. A 3D transfer recreates supported layout data with the destination template. Hand-authored code, physics setups, custom shaders, rigging and arbitrary scene graphs stay in their original projects. PNG sprites and GLB models are available for Godot. For a 3D model transfer, explicitly use <code>--geometry</code> to represent unsupported models by layout proxies. Keep original art for a separate import.</p>
+<h2 id="assets">Assets</h2>
+<pre><code class="language-powershell">.\studio.cmd add-asset &quot;C:\Art\Lantern.glb&quot; --credit &quot;Original mesh. Permission recorded.&quot;
+.\studio.cmd attach Atrium WithLight --path &quot;C:\Art\Lantern.glb&quot; --position 1 1 3 --size 1 2 1
+.\studio.cmd attach Ink WithSign --path &quot;C:\Art\Sign.png&quot; --position 2 2 0 --size 1 1 1
+</code></pre>
+<p>Replace those example paths and credits. Use trusted, self-contained GLB 2.0 geometry or a PNG. The file limit is 128 MiB. PNG dimensions are limited to 8192 pixels per side and 32 million pixels in total. Keep a separate record of your rights. For Blender, begin with a 3D layout without imported models. The exporter writes editable .blend and static .glb files. It does not export gameplay code.</p>
+<h2 id="optional-mcp-setup">Optional MCP setup</h2>
+<p>Install a separate Python 3.12 environment and the pinned MCP SDK in the root. Network access is needed to install dependencies. The desktop application works without this step.</p>
+<pre><code class="language-powershell">py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
+.\.venv\Scripts\python.exe -B Verification\bridge_test.py
+</code></pre>
+<p>In <strong>AI access</strong>, copy the generated MCP settings after creating the environment. Paste them into a client that accepts an <code>mcpServers</code> object, or use its equivalent stdio setup. A generic example follows. Replace the sample installation folder in both paths.</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;mayak&quot;: {
+      &quot;command&quot;: &quot;C:/Games/Mayak/.venv/Scripts/python.exe&quot;,
+      &quot;args&quot;: [&quot;-B&quot;, &quot;-X&quot;, &quot;utf8&quot;, &quot;C:/Games/Mayak/studio/bridge.py&quot;]
+    }
+  }
+}
+</code></pre>
+<p>Alternatively, use <code>mcp.cmd</code> from a client able to launch a Windows batch script. It waits on standard input. <code>codex-workshops.cmd</code> starts an existing Codex CLI with session-specific flags. The helper does not edit your global configuration. No AI account or API key is included.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>workshop_status</td>
+<td>Report available programs and the latest relevant verification.</td>
+</tr>
+<tr>
+<td>project_list, project_read, project_check</td>
+<td>Inspect managed projects, layouts, hashes and warnings.</td>
+</tr>
+<tr>
+<td>inspect_game</td>
+<td>Inventory a folder under Projects without executing project code.</td>
+</tr>
+<tr>
+<td>asset_catalog</td>
+<td>Return catalogued filenames, identifiers and credits.</td>
+</tr>
+<tr>
+<td>project_create</td>
+<td>Create a project with an unused ID.</td>
+</tr>
+<tr>
+<td>change_plan</td>
+<td>Preview validated operations and compare revisions.</td>
+</tr>
+<tr>
+<td>project_fork, project_attach</td>
+<td>Make a new version or add one catalogued asset in a new version.</td>
+</tr>
+<tr>
+<td>editor_snapshot, editor_offer</td>
+<td>Read the latest snapshot or queue a transform edit for a person.</td>
+</tr>
+<tr>
+<td>layout_frame</td>
+<td>Render an isolated layout with the included Godot template. External assets are excluded.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A useful first prompt is “Read Atrium. Tell me the width of the gate and propose a wider entrance without moving the spawn. Show the diff before writing any files.” Decide separately whether you want a new project or a pending proposal.</p>
+<p>The Mayak MCP server uses standard input and output. Mayak opens no HTTP listener. It does not expose a shell, arbitrary installation, a project deletion tool or an editor approval tool. The client can still send paths, project data and results to its own provider. Inspect your client's permissions and avoid sensitive project folders.</p>
+<h2 id="storage-and-troubleshooting">Storage and troubleshooting</h2>
+<ul>
+<li><strong>Projects</strong> contains your work. <strong>Assets</strong> holds imports and credits. Keep both when upgrading. Make a backup first and never merge generated code into a project automatically.</li>
+<li><strong>Builds</strong> contains separate exports. <strong>Reports</strong> holds local logs, frames and verification receipts. <strong>Cache</strong> contains disposable previews and test projects. Close editors before moving or cleaning any of these folders.</li>
+<li>For a missing editor, check the path, exact version, installation completion and license. The first native run can compile shaders or resolve packages for several minutes.</li>
+<li>If the project is new, create its native scene or map first. If the editor is already running on that project, use its menu or close it before batch work.</li>
+<li>On an older template, create a new version before trying a newer feature. Old generated files stay intact. Reapply custom code by hand.</li>
+<li>If an open project shows no snapshot, use the Mayak panel to capture one. For unsupported transforms, reset scale or tilt, check object IDs and save a fresh snapshot.</li>
+<li>Keep unredacted receipts, application data, local settings and crash logs off public issue trackers.</li>
+</ul></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>

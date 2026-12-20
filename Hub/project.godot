@@ -1,0 +1,27 @@
+config_version=5
+[application]
+config/name="Mayak Workshops"
+config/version="1.1.0"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://art/mark.svg"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="MayakWorkshopsOpen"
+run/main_scene="res://Dashboard.tscn"
+run/max_fps=60
+boot_splash/bg_color=Color(0.046,0.068,0.084,1)
+boot_splash/show_image=false
+[display]
+window/size/viewport_width=1480
+window/size/viewport_height=920
+window/size/window_width_override=1315
+window/size/window_height_override=818
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=1
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.046,0.068,0.084,1)
+[debug]
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/inference_on_variant=0

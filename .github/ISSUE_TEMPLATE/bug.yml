@@ -1,0 +1,43 @@
+name: Bug report
+description: Share a small reproducible case without private project files
+body:
+  - type: markdown
+    attributes:
+      value: >
+        For sensitive reports, read SECURITY.md first. Remove local paths,
+        account details and private content from examples.
+  - type: input
+    id: system
+    attributes:
+      label: Mayak, Windows and editor versions
+      placeholder: Mayak 1.1.0, Windows 11 x64, Godot 4.7.2
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: Where did it happen?
+      options:
+        - Desktop launcher
+        - Godot preview or game
+        - Unity editor or player
+        - Unreal editor or game mode
+        - Blender or Twinmotion
+        - CLI or MCP
+        - Portable ZIP or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps from a fresh example
+      placeholder: Start from Ink or Atrium and describe each step.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected and observed results
+      description: Include the first relevant error after removing personal information.
+    validations:
+      required: true

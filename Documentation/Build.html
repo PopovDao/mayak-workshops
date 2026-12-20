@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build and verify · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="guide.css"></head><body>
+<header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group"><a href="#run-the-source">Setup</a><a href="#verification">Verification</a><a href="#build-the-portable-zip">Portable ZIP</a></div></nav></header>
+<main class="reference"><h1 id="build-and-verify-mayak">Build and verify Mayak</h1>
+<p>The supported development target is Windows x64. Run examples in PowerShell at the repository root. Use a short writable path. The portable release already contains the components required for Godot projects.</p>
+<h2 id="run-the-source">Run the source</h2>
+<ol>
+<li>Install Python 3.12 x64 and make <code>python.exe</code> available on PATH. Use a regular installation for development. The isolated Python inside a packaged release is dedicated to the desktop tools.</li>
+<li>Extract the <a href="https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable">Godot 4.7.2 Standard Windows x64 release and matching export templates</a>. Keep both the console and GUI editor files. A TPZ is a ZIP. Extract the <code>templates</code> folder containing <code>windows_release_x86_64.exe</code>. Choose the Standard edition for both.</li>
+<li>Adjust the two local paths in this example or create <a href="Interface.html#local-settings">mayak.local.json</a>. Run the import command once to build the editor's asset cache.</li>
+</ol>
+<pre><code class="language-powershell">$env:MAYAK_GODOT = 'C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe'
+$env:MAYAK_TEMPLATES = 'C:\Tools\Godot\templates'
+.\studio.cmd status
+.\studio.cmd seed
+&amp; $env:MAYAK_GODOT --headless --editor --path Hub --quit-after 60 --max-fps 60
+&amp; $env:MAYAK_GODOT --path Hub
+</code></pre>
+<p>Optional editors are discovered at runtime. You can use Godot with no Unity or Unreal installation. Refer to <a href="../Templates/unity/OPEN.md">Unity</a>, <a href="../Templates/unreal/OPEN.md">Unreal</a> and <a href="Twinmotion.html">Twinmotion</a> for extra workflows.</p>
+<h2 id="verification">Verification</h2>
+<p>Use a disposable checkout. Generated projects, reports and local settings are ignored by Git. Keep the starter IDs for the example tests. The desktop test creates another temporary workspace and requires an interactive Windows desktop with graphics support.</p>
+<pre><code class="language-powershell">.\studio.cmd seed
+python.exe -B Verification\validate_data.py
+python.exe -B Verification\unreal_contract.py
+python.exe -B Verification\twinmotion_test.py
+python.exe -B Verification\desktop_test.py
+.\studio.cmd test Ink
+.\studio.cmd test Atrium
+.\studio.cmd build Ink
+.\studio.cmd build Atrium
+</code></pre>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data tests</td>
+<td>Template validation, coordinate inversion, operations, rejected inputs and immutable versions</td>
+</tr>
+<tr>
+<td>Unreal contract double</td>
+<td>Decision and transform logic without an editor</td>
+</tr>
+<tr>
+<td>Twinmotion tests</td>
+<td>Import rules, camera bounds and response handling using local fixtures</td>
+</tr>
+<tr>
+<td>Desktop test</td>
+<td>Real controls, dragging, undo, revision creation, transfer and dialogs. The Twinmotion dialog uses a fixture.</td>
+</tr>
+<tr>
+<td>Movement and export commands</td>
+<td>Input replay in Godot and fresh Windows exports with a startup check</td>
+</tr>
+<tr>
+<td><a href="Interface.html#optional-mcp-setup">Optional MCP test</a></td>
+<td>A real local stdio client, the 13 workshop tools and rejected operations</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="with-licensed-editors-installed">With licensed editors installed</h3>
+<p>Close open instances of each test project. The first run may take several minutes to resolve packages, import content or compile shaders. The tests produce local editor data and reports. Check those reports if a command exits with an error.</p>
+<pre><code class="language-powershell">.\studio.cmd native-check unity
+.\studio.cmd native-check unreal
+.\studio.cmd build AtriumUnity
+.\studio.cmd native-frame AtriumUnity
+.\studio.cmd export AtriumUnity
+.\studio.cmd build AtriumUnreal
+.\studio.cmd native-frame AtriumUnreal
+.\studio.cmd test-map AtriumUnreal
+</code></pre>
+<p>A native check uses a new asymmetric scene. It exercises transforms, a conflicting edit, editor decisions, save and reload. It verifies that the source layout is unchanged. Unity also exercises undo and redo. A check is tied to the editor and adapter files on that machine. The status indicator is invalidated by relevant changes. A headless map startup cannot assess lighting, controls or play quality. Review the separate native frames and run <strong>Play</strong> or <strong>Run Unreal map</strong> as well.</p>
+<p>When editing the help pages, regenerate the companion HTML with <code>python.exe Packaging\render_help.py</code>. The helper requires <code>Markdown==3.3.6</code> in your development environment. Prebuilt HTML ships in the ZIP.</p>
+<h2 id="build-the-portable-zip">Build the portable ZIP</h2>
+<p>Use a full source checkout. <code>Packaging/source-files.txt</code> is the sorted allowlist for the distribution. Add new distributable files there explicitly. The builder checks all runtime downloads against SHA-256 values pinned in <a href="../Packaging/build_windows.py">build_windows.py</a>. The upstream export templates download is large. Allow several GiB for downloads and staging.</p>
+<pre><code class="language-powershell">python.exe -B Packaging\build_windows.py --cache &quot;$env:LOCALAPPDATA\MayakBuildCache&quot; --out dist --fetch
+Get-FileHash dist\Mayak-Workshops-1.1.0-windows-x64.zip -Algorithm SHA256
+Get-Content dist\SHA256SUMS.txt
+</code></pre>
+<p>For offline builds, place <code>godot-windows.zip</code>, <code>python-embed.zip</code> and <code>export-templates.tpz</code> in the cache with the exact expected hashes. Omit <code>--fetch</code>. You may replace the TPZ with <code>--template PATH</code> pointing to the matching extracted release template. Select a fresh output directory for every build.</p>
+<p>The builder exports the Godot front end in a clean directory, copies pinned runtimes and source files, writes <code>CONTENTS.sha256</code>, validates the ZIP and generates an external checksum. Use <a href="../Verification/check_archive.py">the release verification script</a> with the ZIP and the published checksum file before launching a downloaded copy.</p>
+<pre><code class="language-powershell">python.exe -B Verification\check_archive.py dist\Mayak-Workshops-1.1.0-windows-x64.zip dist\SHA256SUMS.txt
+</code></pre>
+<p>Extract to an empty folder and launch <code>Mayak.exe</code>. Test on a path with spaces and outside your source tree. Verify the two example games there. Check privacy before publishing a new release. <a href="../CONTRIBUTING.md">Contributing</a></p></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ttf binary
+*.woff2 binary
+*.zip binary
+*.pck binary
+*.exe binary
+*.svg text eol=lf
+**/Licenses/*.txt -text -whitespace

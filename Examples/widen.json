@@ -1,0 +1,12 @@
+[
+  {"op":"set","id":"LeftPost","values":{"position":[-3.55,2.47,5.6]}},
+  {"op":"set","id":"LeftStand","values":{"position":[-3.55,0.67,5.6]}},
+  {"op":"set","id":"LeftCrown","values":{"position":[-3.55,4.67,5.6]}},
+  {"op":"set","id":"LeftSconce","values":{"position":[-3.55,2.23,4.67]}},
+  {"op":"set","id":"RightPost","values":{"position":[3.55,2.47,5.6]}},
+  {"op":"set","id":"RightStand","values":{"position":[3.55,0.67,5.6]}},
+  {"op":"set","id":"RightCrown","values":{"position":[3.55,4.67,5.6]}},
+  {"op":"set","id":"RightSconce","values":{"position":[3.55,2.23,4.67]}},
+  {"op":"set","id":"Lintel","values":{"size":[9.4,0.84,1.52]}},
+  {"op":"set","id":"Entablature","values":{"size":[9.75,0.23,1.76]}}
+]

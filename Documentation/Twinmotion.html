@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twinmotion review · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="guide.css"></head><body>
+<header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group"><a href="#choose-a-path">Overview</a><a href="#prepare-a-layout">Prepare</a><a href="#live-import">Live import</a><a href="#transfer-into-unreal-with-datasmith">Unreal</a></div></nav></header>
+<main class="reference"><h1 id="review-a-layout-in-twinmotion">Review a layout in Twinmotion</h1>
+<p>Use this path to compare light, scale, silhouettes and sightlines. The game project remains the source for movement, damage, collisions, animation and gameplay. The Windows archive does not bundle Blender, Twinmotion or their content libraries.</p>
+<p><img alt="The gate under late afternoon light in Twinmotion" src="Twinmotion.png" /></p>
+<h2 id="choose-a-path">Choose a path</h2>
+<ul>
+<li><strong>Manual</strong> works without MCP. Build a GLB in Mayak and import it yourself.</li>
+<li><strong>Live</strong> adds a verified Mayak GLB to a starter scene and returns a viewport image. This path was exercised with Twinmotion 2027.1 and its experimental local MCP server.</li>
+<li><strong>Datasmith</strong> moves a separate visual study into an Unreal project. This is an editor workflow outside Mayak's shared scene data.</li>
+</ul>
+<h2 id="prepare-a-layout">Prepare a layout</h2>
+<ol>
+<li>Open a 3D example, such as <strong>Godot 3D → Sun Gate</strong>. This exporter expects the built-in primitives without external models. In Mayak choose <strong>Blender &amp; GLB</strong>.</li>
+<li>Mayak runs Blender in background mode. The new folder under <code>Builds</code> contains an editable <code>Layout.blend</code>, a static <code>Layout.glb</code>, mesh checks and a report. The player marker stays in Blender. In the standard example this leaves 72 meshes.</li>
+<li>Select <strong>Twinmotion</strong> if it is installed. Set <code>MAYAK_TWINMOTION</code> to the trusted editor executable if discovery misses it. <a href="Interface.html#local-settings">Local settings</a></li>
+</ol>
+<h3 id="manual-import">Manual import</h3>
+<p>Use <strong>Copy GLB path</strong> or <strong>Copy path and open Twinmotion</strong>. In Twinmotion choose <strong>Import → Geometry</strong>, paste the GLB path, keep the hierarchy, use the source file units and the automatic up axis. Hide the starter ground and base if they cover the layout. Select the imported root and frame it with F.</p>
+<h3 id="live-import">Live import</h3>
+<p>Open a new starter scene yourself. In Twinmotion check <strong>Edit → Preferences → Settings → MCP Server</strong>. Follow <a href="https://dev.epicgames.com/documentation/twinmotion/twinmotion-mcp?lang=en-US">Epic's connection guide</a>. Mayak never starts or enables the service. The live controls speak JSON over the loopback address <code>127.0.0.1</code> on port 8100. If you already use another port, set the environment variable <code>MAYAK_TM_PORT</code> before launching Mayak. The optional Python MCP server for AI clients is independent.</p>
+<p>Click <strong>Import into starter</strong>. This explicit action adds geometry, hides the default base and ground when present, moves the camera and writes a frame in Mayak's Reports folder. Save the project inside Twinmotion if you want to keep it. Mayak does not create a new editor document, save over a project or remove objects. Starter detection looks for default object names and zero imports. Localized names or edited scenes may require manual import.</p>
+<p>Change the time of day or move the camera in Twinmotion. Choose <strong>Capture existing</strong> for a read-only viewport capture while the same layout is open. It requires a single matching import and the original hierarchy. Renaming or removing objects can invalidate this check. A frame verifies the view only.</p>
+<h2 id="repeat-from-powershell">Repeat from PowerShell</h2>
+<p>Run from the Mayak folder. <code>tm-status</code> contacts only the local editor. The import command changes the current starter scene. Run it once. To capture again, repeat only the last command.</p>
+<pre><code class="language-powershell">.\studio.cmd seed
+$layout = .\studio.cmd twinmotion Atrium | ConvertFrom-Json
+$layout.glb
+.\studio.cmd tm-status
+.\studio.cmd tm-import $layout.glb --starter
+.\studio.cmd tm-frame $layout.glb
+</code></pre>
+<p>If a connection times out during an import, inspect the scene before retrying. If the file changed after verification, export a new GLB. The SHA-256 check identifies a changed file and is not an authenticity guarantee. Use trusted files and a trusted local editor.</p>
+<h2 id="transfer-into-unreal-with-datasmith">Transfer into Unreal with Datasmith</h2>
+<ol>
+<li>Save a copy in Twinmotion. In Unreal, prepare a separate content-only project and enable <strong>Datasmith Importer</strong>. Use a compatible editor version. Back up existing work.</li>
+<li>In Twinmotion export to Datasmith in <strong>Standard</strong> mode. Choose the project folder containing the project's <code>Content</code> directory. Keep the <code>.udatasmith</code> file, its companion assets and the generated content together.</li>
+<li>In Unreal import that file using Datasmith into a new level and a fresh content folder. Save, reopen and check the gate's dimensions, mesh names, orientation, materials, shadows and collision. Rebuild gameplay lights, cameras and navigation where needed.</li>
+</ol>
+<p>In the Windows verification with Twinmotion 2027.1 and Unreal 5.9, all 72 workshop meshes reopened by name alongside one landscape mesh. The test export also brought in about 1.6 GiB of supporting content. The result depends on export settings, starting environment and chosen assets. This route can be expensive for a small prototype. For a fast playable test, build a native map directly from the workshop.</p>
+<p>Review <a href="https://dev.epicgames.com/documentation/en-us/twinmotion/import-process-in-twinmotion">Twinmotion import options</a>, the <a href="https://dev.epicgames.com/documentation/twinmotion/twinmotion-to-unreal-engine-workflow">Datasmith workflow</a> and <a href="https://dev.epicgames.com/documentation/en-us/twinmotion/overview-of-the-twinmotion-to-unreal-engine-workflow">translation limits</a> before planning a production transfer. Check the distribution rights for every external asset used in a game.</p></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>
