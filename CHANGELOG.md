@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+- Preview embedded GLBs, compare two looks at the same pose, inspect joints and step through clips in the Characters workshop.
+- Include the Warden, a 52-joint sample with 12 animations, plus import examples for Godot, Unity Humanoid and Unreal Interchange. Add optional configuration for Blender, MPFB, Khronos validation and Humanoit Companion.
+- Check player clearance and floor support on the 2D and 3D plans. Compare independent batches of layout edits against one revision.
+- Expand the optional local MCP server from 13 to 21 tools. Character actions use catalog IDs.
+- Build two Rust extensions for the portable release and retain Python implementations. Publish [paired measurements](Documentation/Benchmarks.md), parity tests, a local verifier and [asset credits](Characters/Notices/Materials.md).
+
 ## 1.2.0
 
 - Package a stock Unreal level as a Windows Development build. The workbench verifies a rendered frame in the packaged player and keeps logs outside the output.

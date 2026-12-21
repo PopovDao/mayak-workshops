@@ -47,6 +47,12 @@ var last_ok=""
 
 func _ready():
 	init_paint()
+	if "--characters" in OS.get_cmdline_user_args() and not get_tree().has_meta("mayak_lab_seen"):
+		hide()
+		set_process(false)
+		get_tree().set_meta("mayak_lab_seen",true)
+		get_tree().change_scene_to_file.call_deferred("res://CharacterLab.tscn")
+		return
 	init_fields()
 	get_tree().auto_accept_quit=false
 	get_window().min_size=Vector2i(930,578)
@@ -69,6 +75,7 @@ func _ready():
 	add_child(fd)
 	get_window().title="Mayak   ·   Workshops"
 	send({"action":"dashboard"})
+	if "--grid-proof" in OS.get_cmdline_user_args():preload("res://WorkshopProof.gd").grid.call_deferred(self)
 
 func send(req):
 	if job:return
@@ -91,15 +98,16 @@ func send(req):
 		f.close()
 		encoded="@"+token
 	worker=Thread.new()
-	var err=worker.start(run_backend.bind(py,base,encoded))
+	var err=worker.start(run_backend.bind(py,base,encoded,req.action))
 	if err!=OK:
 		job=""
 		message("Could not start verification",true)
 	queue_redraw()
 
-func run_backend(exe,root,arg):
+func run_backend(exe,root,arg,action):
+	var script=root+("/Variants/grid.py" if action=="spawn-grid" else "/studio/tool.py")
 	var out=[]
-	var code=OS.execute(exe,PackedStringArray(["-B","-X","utf8",root+"/studio/tool.py","--api",arg]),out,true,false)
+	var code=OS.execute(exe,PackedStringArray(["-B","-X","utf8",script,"--api",arg]),out,true,false)
 	if out.is_empty():
 		return {"ok":false,"error":"Check Python 3.12+ and the studio folder"}
 	var reply=JSON.new()
@@ -141,6 +149,7 @@ func receive(task,result):
 		return
 	var data=result.data
 	match task.action:
+		"spawn-grid":show_grid(data)
 		"dashboard":
 			state=data
 			projects=data.projects
@@ -276,7 +285,9 @@ func _exit_tree():
 func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_ESCAPE:
+			if job:return
 			if modal:close_modal()
+			elif page=="edit" and grid_result:exit_grid()
 			elif page=="edit":back_edit()
 			elif page!="projects":page="projects"
 			queue_redraw()
@@ -310,7 +321,11 @@ func _gui_input(e):
 			mouse_hint=hit[2]
 			mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if next else Control.CURSOR_ARROW
 			queue_redraw()
-		if page=="edit" and not modal:plan_input(e)
+		if page=="edit" and not modal:
+			plan_input(e)
+			if grid_result and CANVAS.has_point(mouse):
+				var q=grid_near(mouse)
+				mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if q and q.state=="clear" else Control.CURSOR_ARROW
 	if e is InputEventMouseButton:
 		mouse=e.position
 		var hit=tagged(mouse)[0]
@@ -341,6 +356,12 @@ func select_engine(i):
 	update_selection()
 
 func change_page(which):
+	if which=="characters":
+		if page=="edit" and not operations().is_empty():
+			message("Save a version or undo the current edits first",true)
+			return
+		get_tree().change_scene_to_file("res://CharacterLab.tscn")
+		return
 	page=which
 	modal=""
 	timer=0
@@ -428,6 +449,9 @@ func save_layout():
 	send({"action":"fork","name":plan_key,"expected":plan_hash,"ops":ops,"label":label})
 
 func back_edit():
+	if grid_result:
+		exit_grid()
+		return
 	if not operations().is_empty():
 		hide_layout()
 		modal="discard"
@@ -496,7 +520,7 @@ func copy_content(kind):
 		"start":return base+"/START.md"
 		"prompt":return "In the workshop folder, open "+base+"/START.md and run studio.cmd status and studio.cmd list. "+("Selected project "+chosen+" in "+TITLES[engine]+". Run studio.cmd inspect "+chosen+"." if chosen else "")
 		"cad":return base+"/codex-workshops.cmd"
-		"server":return JSON.stringify({"mcpServers":{"mayak":{"command":base.path_join(".venv/Scripts/python.exe") if FileAccess.file_exists(base.path_join(".venv/Scripts/python.exe")) else "python.exe","args":["-B","-X","utf8",base+"/studio/bridge.py"]}}},"\t")
+		"server":return JSON.stringify({"mcpServers":{"mayak":{"command":base.path_join(".venv/Scripts/python.exe") if FileAccess.file_exists(base.path_join(".venv/Scripts/python.exe")) else "python.exe","args":["-B","-X","utf8",base+"/Characters/server.py"]}}},"\t")
 	return ""
 
 func _draw():
@@ -521,7 +545,7 @@ func _draw():
 	if job:
 		zones.clear()
 		box(0,0,1480,920,Color("060b1080"),0)
-		var prompt={"tm-import":"Importing into Twinmotion","tm-frame":"Reading the Twinmotion viewport","dashboard":"Checking workshops","build":"Building","export":"Exporting and testing the Windows game","play":"Launching scene","editor":"Opening editor","test":"Testing movement","blender":"Building a Blender layout","capture":"Rendering frame","native-frame":"Rendering a frame in the native editor","scan":"Reading project structure","inspect":"Opening plan","attach":"Importing file","create":"Creating project","fork":"Creating version","offer":"Preparing proposal"}.get(job,"Running command")
+		var prompt={"spawn-grid":"Checking start points","tm-import":"Importing into Twinmotion","tm-frame":"Reading the Twinmotion viewport","dashboard":"Checking workshops","build":"Building","export":"Exporting and testing the Windows game","play":"Launching scene","editor":"Opening editor","test":"Testing movement","blender":"Building a Blender layout","capture":"Rendering frame","native-frame":"Rendering a frame in the native editor","scan":"Reading project structure","inspect":"Opening plan","attach":"Importing file","create":"Creating project","fork":"Creating version","offer":"Preparing proposal"}.get(job,"Running command")
 		box(506,405,468,109,PANEL,15,EDGE)
 		draw_arc(Vector2(548,460),15,busy_clock*3,busy_clock*3+4.5,30,GOLD,3.0,true)
 		tx(583,455,prompt,21,FG,372,1)
@@ -534,8 +558,8 @@ func draw_header():
 	tx(95,56,"Mayak",34,FG,125,2)
 	row(215,25,215,59,Color("374855"))
 	tx(237,49,"Game workshops",18,MUTED,242,1)
-	var pos=527
-	for part in [["projects","Projects",126],["tools","Tools",169],["ai","AI access",109]]:
+	var pos=475
+	for part in [["projects","Projects",126],["tools","Tools",114],["characters","Characters",155],["ai","AI access",134]]:
 		var over=hot("tab:"+part[0],pos,9,part[2],70)
 		var selected=page==part[0]
 		center(pos,49,part[2],part[1],18,FG if selected or over else MUTED,1 if selected else 0)
@@ -556,7 +580,7 @@ func draw_footer():
 	text=text.replace(base.replace("/","\\"),"Mayak").replace(base,"Mayak")
 	tx(70,893,text,15,GREEN if hover else MUTED,1050)
 	draw_circle(Vector2(1243,886),4.5,GREEN,true,-1,true)
-	tx(1258,892,"Mayak   ·   1.2",15,MUTED,196)
+	tx(1258,892,"Mayak   ·   1.3",15,MUTED,196)
 
 func draw_projects():
 	for idx in 4:
@@ -712,7 +736,7 @@ func draw_ai():
 		box(59,y+62,821,50,DARK,7,EDGE)
 		tx(78,y+94,["./START.md","./studio.cmd status","./mcp.cmd"][i],16,GREEN,739)
 		btn("clipboard:"+pair,829,y+66,45,41,"","ghost","copy","Copy")
-		tx(63,y+136,["Start here for capabilities and limits","Check the editors currently installed","Standard input and output. The client starts the server."][i],14,MUTED,805)
+		tx(63,y+136,["Start here for capabilities and limits","Check the editors currently installed","21 tools for projects, layouts and characters over stdio."][i],14,MUTED,805)
 	btn("clipboard:prompt",36,776,284,47,"Copy prompt","base","copy")
 	btn("clipboard:read",335,776,299,47,"Read scene command","base","copy")
 	btn("clipboard:server",649,776,262,47,"MCP settings","base","copy")

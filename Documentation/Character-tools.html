@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character setup · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="guide.css"></head><body>
+<header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group"><a href="#try-the-sample">Sample</a><a href="#engine-imports">Import</a><a href="#optional-setup">Setup</a><a href="#checks-and-limits">Verify</a></div></nav></header>
+<main class="reference"><h1 id="character-tools">Character tools</h1>
+<p>Start with <strong>Mayak.exe → Characters</strong> or run <code>open-characters.cmd</code> from a portable release. Open the <a href="../Characters/Guide.html">illustrated guide</a> for the two costume captures and the controls. No editor, account or network connection is needed to inspect the included character.</p>
+<h2 id="try-the-sample">Try the sample</h2>
+<p>The Warden comes with 52 joints, nine materials and 12 clips. The base mesh has no animation. Ember is a second finish of the animated character. <strong>New look</strong> creates a fresh result. You can also choose Frost.</p>
+<pre><code class="language-powershell">.\characters.cmd catalog
+.\characters.cmd inspect Characters\Library\Warden-Motion.glb
+.\characters.cmd look frost
+.\characters.cmd export Characters\Library\Warden.glb --target godot --clips Walk Cast
+.\characters.cmd package Characters\Library\Warden-Motion.glb --engine unreal
+.\verify-workshops.cmd
+</code></pre>
+<p>Run examples from the extracted folder. Results are local under <code>Characters/Results</code>. Keep your own source files. The camera button writes to <code>Characters/Captures</code>. For catalog access, put a trusted, self-contained GLB in <code>Characters/Inbox</code> and refresh. The desktop also supports drag and drop.</p>
+<p>The reader accepts binary glTF 2.0 with embedded data. The file limit is 512 MiB and the JSON chunk limit is 24 MiB. Use a smaller mesh for quick iteration. Convert external images or compressed geometry to a conventional embedded, uncompressed GLB in your editor if inspection fails. A file check has limited scope. Inspect deformation, scale, shader appearance and foot contact yourself.</p>
+<h2 id="engine-imports">Engine imports</h2>
+<p>The three <a href="../Characters/Example/IMPORT.txt">ready-to-import examples</a> are independent of your editor setup. Copy one primary file per engine into a clean test project. Keep the supplied examples intact.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Primary asset under <code>Characters/Example</code></th>
+<th>Tested result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Godot 4.7.2 Standard</td>
+<td><code>Godot/Character-godot.glb</code></td>
+<td>52 joints, nine materials and 12 sampled clips. Open an inherited scene and check AnimationPlayer.</td>
+</tr>
+<tr>
+<td>Unity 6000.3.31f1</td>
+<td><code>Unity/Mayak_Unity.fbx</code></td>
+<td>Humanoid Avatar valid, 52 joints mapped and 12 takes. Select Humanoid and Create From This Model, then Apply.</td>
+</tr>
+<tr>
+<td>Unreal Engine 5.9.0</td>
+<td><code>Unreal/Character-ue5.glb</code></td>
+<td>Interchange imported 12 animations on the same skeleton. The Walk test measured movement in the left foot and right hand.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Creating another Unity FBX needs Blender. Choose <code>--engine godot</code> or <code>--engine unreal</code> for GLB delivery without Blender. With Blender configured, <code>--engine all</code> produces all three packages. The package contains a JSON report and import notes.</p>
+<p>Renaming joints preserves the rest pose and geometry. It cannot correct different body proportions. Adding the included clips requires a compatible 52-joint skeleton. For different rigs, retarget in your target editor. Layout imports and character packages are separate workflows. A character export does not replace the player controller.</p>
+<h2 id="optional-setup">Optional setup</h2>
+<p><code>configure-characters.cmd</code> records paths in <code>characters.local.json</code>. It does not download software or launch the tools. Use absolute local paths to installations you trust and substitute your paths for the examples. For your <strong>first</strong> setup omit <code>--update</code>. For later changes add <code>--update</code> to back up the previous settings under <code>Cache/Settings</code>. Reopen Characters after a change. Do not share either settings location.</p>
+<h3 id="blender-and-mpfb">Blender and MPFB</h3>
+<p>For FBX alone, allow Blender discovery, set <code>MAYAK_BLENDER</code> or pass just <code>--blender</code>. To also regenerate the editable character, use Blender 5.2 with <a href="https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip">MPFB 2.0.18</a> and the <a href="https://files.makehumancommunity.org/asset_packs/suits02/suits02_cc0.zip">CC0 edition of Suits 02</a>. Keep the ZIPs intact. <a href="../Characters/configure.py">Setup</a> checks their exact SHA-256 values. Choose a new profile folder outside Mayak. This isolates the extension and clothes from your normal Blender profile.</p>
+<pre><code class="language-powershell">.\configure-characters.cmd --blender &quot;C:\Tools\Blender\blender.exe&quot; --profile &quot;C:\Kits\Mayak-MPFB&quot; --mpfb-zip &quot;C:\Kits\add-on-mpfb-v2.0.18.zip&quot; --suits-zip &quot;C:\Kits\suits02_cc0.zip&quot;
+.\characters.cmd create --palette frost
+.\characters.cmd package Characters\Library\Warden-Motion.glb --engine all
+</code></pre>
+<h3 id="khronos-validation">Khronos validation</h3>
+<p>Install <a href="https://github.com/KhronosGroup/glTF-Validator">glTF Validator</a> for Node.js separately. Select its package directory containing <code>package.json</code> and <code>index.js</code>. This example extends the preceding configuration.</p>
+<pre><code class="language-powershell">.\configure-characters.cmd --update --node &quot;C:\Program Files\nodejs\node.exe&quot; --validator &quot;C:\Kits\node_modules\gltf-validator&quot;
+.\characters.cmd validate Characters\Library\Warden-Motion.glb
+</code></pre>
+<h3 id="humanoit-companion">Humanoit Companion</h3>
+<p>The <a href="https://humanoit.dev">Humanoit editor</a> and <a href="https://github.com/azakhary/humanoit/blob/main/docs/companion.md">Companion</a> are separate software. You can export a GLB manually into Inbox. To connect Companion, first install and verify it following the upstream instructions. Use <code>--node</code> and <code>--companion</code> with the path to your installed <code>Companion\&lt;release&gt;</code> folder. The final directory name must be its actual 16-character lowercase hexadecimal release ID. Setup records the two installed script hashes. This checks for later changes, so verify the source before setup and repeat setup after a trusted upgrade.</p>
+<p>Run <code>humanoit.cmd</code> only when you intend to start Companion and open the web editor. Inspect the pairing request in the browser. The separate <code>humanoit-mcp.cmd</code> bridge needs its own client configuration and authorization. It is outside Mayak's 21 tools. Close the connection when finished. No paired browser, third-party character packs or account credentials are supplied.</p>
+<h2 id="checks-and-limits">Checks and limits</h2>
+<p>Use <code>.\verify-workshops.cmd --json</code> to inspect installed file hashes and compare the sample results with Python. A source checkout without a manifest runs functional checks only. The full <a href="https://github.com/PopovDao/mayak-workshops/tree/v1.3.0/Characters/Tests/Engines">engine probes</a> need disposable projects and separate editors. Review <a href="../Characters/Notices/Materials.md">asset credits</a> before distribution. See the <a href="Benchmarks.html">performance results</a> and <a href="Interface.html#optional-mcp-setup">MCP setup</a>.</p></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>

@@ -119,14 +119,28 @@ A 2D side view stays 2D. A 3D transfer recreates supported layout data with the 
 
 Replace those example paths and credits. Use trusted, self-contained GLB 2.0 geometry or a PNG. The file limit is 128 MiB. PNG dimensions are limited to 8192 pixels per side and 32 million pixels in total. Keep a separate record of your rights. For Blender, begin with a 3D layout without imported models. The exporter writes editable .blend and static .glb files. It does not export gameplay code.
 
+## Characters and start points
+
+With a release, open `Characters/Guide.html` to compare the Warden at a paused frame. Use the [character setup](Character-tools.md) for optional integrations and [layout guide](Layouts.md) for clearance checks. A short local check is available in PowerShell.
+
+```powershell
+.\verify-workshops.cmd --json
+.\characters.cmd catalog
+.\characters.cmd inspect Characters\Library\Warden-Motion.glb
+.\studio.cmd seed
+.\variants.cmd Atrium Variants\Gates.json --summary
+```
+
 ## Optional MCP setup
 
-Install a separate Python 3.12 environment and the pinned MCP SDK in the root. Network access is needed to install dependencies. The desktop application works without this step.
+Use a disposable workspace for the verification scripts. They create test results. Install a separate Python 3.12 environment and the pinned MCP SDK in the root. Network access is needed to install dependencies. The desktop application works without this step.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
 .\.venv\Scripts\python.exe -B Verification\bridge_test.py
+.\studio.cmd seed
+.\.venv\Scripts\python.exe -B Characters\Tests\bridge_check.py
 ```
 
 In **AI access**, copy the generated MCP settings after creating the environment. Paste them into a client that accepts an `mcpServers` object, or use its equivalent stdio setup. A generic example follows. Replace the sample installation folder in both paths.
@@ -136,13 +150,13 @@ In **AI access**, copy the generated MCP settings after creating the environment
   "mcpServers": {
     "mayak": {
       "command": "C:/Games/Mayak/.venv/Scripts/python.exe",
-      "args": ["-B", "-X", "utf8", "C:/Games/Mayak/studio/bridge.py"]
+      "args": ["-B", "-X", "utf8", "C:/Games/Mayak/Characters/server.py"]
     }
   }
 }
 ```
 
-Alternatively, use `mcp.cmd` from a client able to launch a Windows batch script. It waits on standard input. `codex-workshops.cmd` starts an existing Codex CLI with session-specific flags. The helper does not edit your global configuration. No AI account or API key is included.
+The combined server exposes 21 tools. The original `studio/bridge.py` remains available for clients that need only the 13 project tools. Alternatively, use `mcp.cmd` from a client able to launch a Windows batch script. It waits on standard input. `codex-workshops.cmd` starts an existing Codex CLI with session-specific flags. The helper does not edit your global configuration. No AI account or API key is included.
 
 | Tool | What it can do |
 | --- | --- |
@@ -155,6 +169,12 @@ Alternatively, use `mcp.cmd` from a client able to launch a Windows batch script
 | project_fork, project_attach | Make a new version or add one catalogued asset in a new version. |
 | editor_snapshot, editor_offer | Read the latest snapshot or queue a transform edit for a person. |
 | layout_frame | Render an isolated layout with the included Godot template. External assets are excluded. |
+| character_catalog, character_inspect | List GLBs, then check geometry, joints, weights and clips by catalog ID. |
+| character_validate | Run the optional local Khronos validator on one catalog entry. |
+| character_derive, character_palette | Write a new derivative with a selected bone profile or clips, or generate an alternate Warden finish. |
+| character_package | Create a new import package. Unity FBX export invokes Blender. |
+| spawn_candidates | Check candidate starts on a saved layout at a given revision. |
+| change_plan_many | Compare independent edits against the same revision, with no project changes. |
 
 A useful first prompt is “Read Atrium. Tell me the width of the gate and propose a wider entrance without moving the spawn. Show the diff before writing any files.” Decide separately whether you want a new project or a pending proposal.
 
@@ -162,6 +182,7 @@ The Mayak MCP server uses standard input and output. Mayak opens no HTTP listene
 
 ## Storage and troubleshooting
 
+- **Characters/Inbox** is for trusted GLBs. Keep your **Characters/Results** and **Characters/Captures** when upgrading. **characters.local.json** holds optional settings and **Cache/Settings** can hold backups.
 - **Projects** contains your work. **Assets** holds imports and credits. Keep both when upgrading. Make a backup first and never merge generated code into a project automatically.
 - **Builds** contains separate exports. **Reports** holds local logs, frames and verification receipts. **Cache** contains disposable previews and test projects. Close editors before moving or cleaning any of these folders.
 - For a missing editor, check the path, exact version, installation completion and license. The first native run can compile shaders or resolve packages for several minutes.

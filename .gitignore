@@ -38,3 +38,26 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Optional character tool configuration, local work and native builds
+/characters.local.json
+/Characters/Inbox/
+/Characters/Results/
+/Characters/Captures/
+/Characters/bin/
+/Variants/bin/
+**/native/target/
+**/native/.cargo/
+*.pyd
+*.so
+*.dylib
+*.blend*
+*.fbx
+!Characters/Example/Unity/Mayak_Unity.fbx
+*.glb
+!Characters/Library/Warden.glb
+!Characters/Library/Warden-Motion.glb
+!Characters/Library/Warden-ember.glb
+!Characters/Example/*/Character-*.glb
+.ruff_cache/
+.pytest_cache/

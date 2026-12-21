@@ -2,11 +2,15 @@
 
 Mayak Workshops is a local Windows tool for editable game prototypes. You can use it with a mouse and keyboard, the command line, or an optional MCP client. Start with the [illustrated offline guide](Guide.html) or the [full reference](Documentation/Interface.md).
 
-## If you are a person
+## Try a character
+
+Open **Mayak.exe → Characters** or `open-characters.cmd` in the extracted Windows release. Select **Ember**, choose **Attack**, pause with Space, then press Tab to compare two finishes. Drag to orbit and press B to view bones. The [setup guide](Documentation/Character-tools.md) covers the three engine examples and optional tools. To check installed files and run the included examples without an editor, run `.\verify-workshops.cmd`.
+
+## Play a course
 
 Extract the entire portable archive to a short, writable local folder. Keep the files together and open **Mayak.exe**. Select **Godot 3D**, choose **Sun Gate**, press **F5** and collect the lights. Use WASD to move, hold the right mouse button to look around, Space to jump, Shift to dash, R to restart and Esc to exit.
 
-Return to the launcher and press **F6**. Move a block, then choose **Save version**. Play that copy and compare. Ctrl+Z undoes a draft edit. The original course stays available.
+Return to the launcher and press **F6**. Move a block, then choose **Save version**. Play that copy and compare. Ctrl+Z undoes a draft edit. The original course stays available. Use [Start points](Documentation/Layouts.md) in the same view to test clearance. Play the copy to check the route.
 
 To try the same layout using UE 5.9, select **Unreal Engine 5**, then **Create .umap**. Choose **Run map** or **Build Win64**. Read the [setup and controls](Templates/unreal/OPEN.md#build-a-windows-prototype) first.
 
@@ -19,6 +23,8 @@ If you downloaded the source code, follow [Build and verification](Documentation
 3. Use `change_plan` or `studio.cmd plan`. Show which objects would change. To try the result use a new project ID for a version or queue a reviewable transform proposal. Include the revision. Only the person in the editor decides whether to apply an offer.
 4. Use an explicit snapshot when the intent is to transfer hand edits. A copy made from the original source will omit those edits. Avoid replacing an existing project or importing unknown scripts.
 5. Identify whether the result is a validated document, a Godot preview, a scene saved by a native editor, a camera frame or a running build. Report any failure plainly. Check the actual output. Ask before sharing files or project details with another service.
+
+For a GLB, use `character_catalog` and pass the returned IDs to `character_inspect`. Read the clip and rig information before asking for a new derivative or package. For multiple layout options, use `spawn_candidates` and `change_plan_many` with the same base hash. A geometry check cannot determine whether a level is fun or completable.
 
 ## First command-line experiment
 

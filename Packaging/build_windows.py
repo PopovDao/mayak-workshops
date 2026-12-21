@@ -12,12 +12,13 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import urllib.request
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 STEM = f"Mayak-Workshops-{VERSION}-windows-x64"
 FOLDER = "Mayak-Workshops"
 GODOT = "Godot_v4.7.2-stable_win64"
@@ -85,12 +86,12 @@ def source_files(root):
         parts = PurePosixPath(name).parts
         ensure(re.fullmatch(r"[.A-Za-z0-9_/-]+", name) and not name.startswith("/")
                and ".." not in parts and parts[0] not in EXCLUDED
-               and not {".git", ".godot", "__pycache__", ".venv", "mayak.local.json"}.intersection(parts)
+               and not {".git", ".godot", "__pycache__", ".venv", "mayak.local.json", "characters.local.json", "Inbox", "Captures", "Results", "target"}.intersection(parts)
                and name == "/".join(parts), f"Invalid distribution path {name}")
         src = root / name
         ensure(src.is_file() and src.resolve() == root.resolve() / name,
                f"Missing or linked input {name}")
-        ensure(src.suffix not in (".exe", ".dll", ".pck", ".log", ".pyc", ".import", ".uid"),
+        ensure(src.suffix not in (".exe", ".dll", ".pyd", ".so", ".blend", ".pck", ".log", ".pyc", ".import", ".uid"),
                f"Invalid source type {name}")
         yield src, name
 
@@ -152,6 +153,30 @@ def export_hub(app, scratch, editor, template):
         ensure(path.stat().st_size > 16384, "Empty application export")
 
 
+def compile_extensions(app, scratch):
+    # Build only from the clean staged source, with the committed Cargo.lock files.
+    for group, build in [("Characters", "Tools/rebuild.py"), ("Variants", "rebuild.py")]:
+        stage = scratch / ("test-" + group)
+        subprocess.run([sys.executable, "-B", "-X", "utf8", app / group / build, stage],
+                       check=True, cwd=app, timeout=1200)
+        target = app / group / "bin"
+        target.mkdir()
+        shutil.copyfile(stage / "bin/_native.pyd", target / "_native.pyd")
+
+
+def smoke_check(app, native):
+    import json
+    run = subprocess.run([app / "Runtime/Python/python.exe", "-B", "-X", "utf8",
+                          app / "Characters/verify.py", "--functional-only", "--json"],
+                          cwd=app, timeout=180, capture_output=True)
+    ensure(run.returncode == 0, (run.stdout + run.stderr).decode("utf-8", "replace")[-1000:])
+    result = json.loads(run.stdout)
+    backend = "rust" if native else "python"
+    ensure(result["passed"] and all(result[k]["engine"] == backend for k in ("character", "layout")),
+           "Portable Python preflight failed")
+    print("Portable checks passed using", backend, flush=True)
+
+
 def set_manifest(app):
     # Record exactly what ships. Keep timestamps and workstation metadata out of the archive.
     entries = []
@@ -180,6 +205,7 @@ def main():
     parser.add_argument("--template", type=Path, help="Use an extracted matching Windows template")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     parser.add_argument("--fetch", action="store_true", help="Download missing dependencies over HTTPS")
+    parser.add_argument("--native", action="store_true", help="Build and test both Rust modules from source")
     args = parser.parse_args()
     ensure(os.name == "nt", "Run on Windows x64")
     cache = args.cache.resolve()
@@ -198,6 +224,10 @@ def main():
         godot, template = place_runtime(app, cache, args.template, args.fetch)
         print("Exporting the desktop application", flush=True)
         export_hub(app, base, godot, template)
+        if args.native:
+            print("Building optional Rust modules", flush=True)
+            compile_extensions(app, base)
+        smoke_check(app, args.native)
         set_manifest(app)
         print("Compressing the portable folder", flush=True)
         temporary = base / bundle.name

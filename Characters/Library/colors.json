@@ -1,0 +1,434 @@
+{
+  "tide": {
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Deep wool",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.007499032188206911,
+            0.028426039963960648,
+            0.06301001459360123,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Mantle",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.008568125776946545,
+            0.08865558356046677,
+            0.11953842639923096,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.1528449000087195,
+          0.9708666975118968,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.7180709319451068
+          }
+        },
+        "name": "Enamel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.12213877588510513,
+            0.7758222222328186,
+            0.7991027235984802,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.23999999463558197
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Antique brass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6653872728347778,
+            0.30946892499923706,
+            0.0666259378194809,
+            1
+          ],
+          "metallicFactor": 0.47999998927116394,
+          "roughnessFactor": 0.28999999165534973
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Oxblood",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.12213877588510513,
+            0.03189603239297867,
+            0.023153366521000862,
+            1
+          ],
+          "metallicFactor": 0.10000000149011612,
+          "roughnessFactor": 0.5600000023841858
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Midnight",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0027317428030073643,
+            0.009721217676997185,
+            0.02518685907125473,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Bronze",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2788942754268646,
+            0.11697066575288773,
+            0.040915198624134064,
+            1
+          ],
+          "metallicFactor": 0.5699999928474426,
+          "roughnessFactor": 0.28999999165534973
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Shadow",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.002428215928375721,
+            0.004776953253895044,
+            0.009721217676997185,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9200000166893005
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Brushed steel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.05951123684644699,
+            0.11697066575288773,
+            0.19120168685913086,
+            1
+          ],
+          "metallicFactor": 0.5600000023841858,
+          "roughnessFactor": 0.3799999952316284
+        }
+      }
+    ],
+    "used": [
+      "KHR_materials_emissive_strength"
+    ],
+    "faces": 61276
+  },
+  "ember": {
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Deep wool",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08228270709514618,
+            0.01599629409611225,
+            0.04666508734226227,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Mantle",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4019777774810791,
+            0.04373503103852272,
+            0.03560131415724754,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          1,
+          0.6938717365264893,
+          0.2541520893573761
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 2.1500000953674316
+          }
+        },
+        "name": "Enamel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.6938717365264893,
+            0.2541520893573761,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.23999999463558197
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Antique brass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8879231214523315,
+            0.5028864741325378,
+            0.177888423204422,
+            1
+          ],
+          "metallicFactor": 0.47999998927116394,
+          "roughnessFactor": 0.28999999165534973
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Oxblood",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.14126329123973846,
+            0.03560131415724754,
+            0.05612849071621895,
+            1
+          ],
+          "metallicFactor": 0.10000000149011612,
+          "roughnessFactor": 0.5600000023841858
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Midnight",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.008568125776946545,
+            0.007499032188206911,
+            0.02518685907125473,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Bronze",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2788942754268646,
+            0.11697066575288773,
+            0.040915198624134064,
+            1
+          ],
+          "metallicFactor": 0.5699999928474426,
+          "roughnessFactor": 0.28999999165534973
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Shadow",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.002428215928375721,
+            0.004776953253895044,
+            0.009721217676997185,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9200000166893005
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Brushed steel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.05951123684644699,
+            0.11697066575288773,
+            0.19120168685913086,
+            1
+          ],
+          "metallicFactor": 0.5600000023841858,
+          "roughnessFactor": 0.3799999952316284
+        }
+      }
+    ],
+    "used": [
+      "KHR_materials_emissive_strength"
+    ],
+    "faces": 61276
+  },
+  "frost": {
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Deep wool",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.03688944876194,
+            0.06480326503515244,
+            0.12477181851863861,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Mantle",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2622506618499756,
+            0.42869049310684204,
+            0.44520118832588196,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.2581828534603119,
+          0.7083757519721985,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 2.1500000953674316
+          }
+        },
+        "name": "Enamel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2581828534603119,
+            0.7083757519721985,
+            1,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.23999999463558197
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Antique brass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7379103899002075,
+            0.6038273572921753,
+            0.4125426113605499,
+            1
+          ],
+          "metallicFactor": 0.47999998927116394,
+          "roughnessFactor": 0.28999999165534973
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Oxblood",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08865558356046677,
+            0.061246052384376526,
+            0.13013647496700287,
+            1
+          ],
+          "metallicFactor": 0.10000000149011612,
+          "roughnessFactor": 0.5600000023841858
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Midnight",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.009134058840572834,
+            0.017641954123973846,
+            0.039546236395835876,
+            1
+          ],
+          "metallicFactor": 0.05000000074505806,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Bronze",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.2788942754268646,
+            0.11697066575288773,
+            0.040915198624134064,
+            1
+          ],
+          "metallicFactor": 0.5699999928474426,
+          "roughnessFactor": 0.28999999165534973
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Shadow",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.002428215928375721,
+            0.004776953253895044,
+            0.009721217676997185,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9200000166893005
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Brushed steel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.05951123684644699,
+            0.11697066575288773,
+            0.19120168685913086,
+            1
+          ],
+          "metallicFactor": 0.5600000023841858,
+          "roughnessFactor": 0.3799999952316284
+        }
+      }
+    ],
+    "used": [
+      "KHR_materials_emissive_strength"
+    ],
+    "faces": 61276
+  }
+}

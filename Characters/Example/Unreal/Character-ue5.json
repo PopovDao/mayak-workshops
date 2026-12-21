@@ -1,0 +1,12 @@
+{
+  "source": "Warden-Motion.glb",
+  "output": "Character-ue5.glb",
+  "from": "mixamo",
+  "to": "ue5",
+  "bone_count": 52,
+  "original_bin_sha256": "b4e05c2d99eae9fca004cbbad5545b3ecd0698931659cb960211d99ef596d4cb",
+  "verified_unchanged_bytes": 3618464,
+  "new_clips": [],
+  "source_copyright": "Warden / MPFB and MakeHuman CC0 garments by Donitz and Rehman Polanski. Mayak original fittings.",
+  "scope": "Bone labels only. Bind pose, skeleton and all channels are preserved. Verify the avatar in the target editor."
+}

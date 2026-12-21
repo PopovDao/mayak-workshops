@@ -8,3 +8,7 @@
 *.exe binary
 *.svg text eol=lf
 **/Licenses/*.txt -text -whitespace
+*.glb binary
+*.fbx binary
+*.gz binary
+Documentation/Licenses/Rust-library.html -whitespace

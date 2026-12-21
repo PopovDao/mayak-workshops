@@ -46,6 +46,16 @@ func point(x,y,down=false):
 	root.push_input(e,true)
 	await process_frame
 
+func open_tab(key):
+	await RenderingServer.frame_post_draw
+	for zone in ui.zones:
+		if zone[0]=="tab:"+key:
+			var p=zone[1].get_center()
+			await click(p.x,p.y)
+			return
+	push_error("Missing tab: "+key)
+	quit(2)
+
 func click(x,y):
 	await point(x,y)
 	await event_at(x,y,true)
@@ -119,10 +129,10 @@ func check():
 	await click(1305,521)
 	await snap("plan3")
 	await click(101,40)
-	await click(750,46)
+	await open_tab("tools")
 	await snap("tools")
 	proof["tools"]=ui.page=="tools"
-	await click(922,46)
+	await open_tab("ai")
 	proof["ai"]=ui.page=="ai"
 	await snap("agents")
 	# Exercise the review dialog with a fixture. No connection or import is made.

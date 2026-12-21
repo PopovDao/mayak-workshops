@@ -18,3 +18,5 @@ Remove personal paths, project names, handles, keys and private assets from repo
 6. Open a pull request describing the problem, the change and how to reproduce the result. Mention any new dependency and its license.
 
 Original contributions are under the repository's [MIT license](LICENSE). Supply attribution for any third-party material. Only include assets that can be redistributed in source form.
+
+For a character or layout change, run the [fallback and native checks](Documentation/Build.md#verification). Keep the two backends equivalent. Include both source and terms for distributable examples. Update `Packaging/character-files.json` only after reviewing the binary files. For a performance claim, specify whether the timer includes interpreter startup and share a reproducible fixture. See the [measurement method](Documentation/Benchmarks.md).

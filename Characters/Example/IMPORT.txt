@@ -1,0 +1,22 @@
+Mayak Characters
+
+Import only the primary asset for your engine. Keep this directory as a source copy.
+GLB files preserve the original mesh data. Renaming never changes the bind pose.
+The reports describe file checks. Test your own target rig and materials in the editor.
+
+Godot/Character-godot.glb
+    Import the GLB. Open it as an inherited scene and inspect the AnimationPlayer.
+    For retargeting to another character, assign a SkeletonProfileHumanoid bone map.
+
+Unity/Mayak_Unity.fbx
+    Import the FBX. In Rig choose Humanoid, Create From This Model, then Apply.
+    Inspect the Avatar and clips. Rebuild any shader-specific material effects in the project.
+
+Unreal/Character-ue5.glb
+    Import the GLB with Interchange and create its own skeleton.
+    Verify AnimSequence assets. Use IK Retargeter for a different skeleton.
+
+Source statement
+Warden / MPFB and MakeHuman CC0 garments by Donitz and Rehman Polanski. Mayak original fittings.
+Source rights and third-party terms remain in effect. Keep provenance alongside the assets.
+Motion library: Quaternius Universal Animation Library 1 and 2, CC0 1.0. Adapted for preview.

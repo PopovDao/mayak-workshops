@@ -32,3 +32,10 @@ jobs:
         run: python -B Verification/unreal_package_test.py
       - name: Exercise the Twinmotion client with fixtures
         run: python -B Verification/twinmotion_test.py
+
+      - name: Exercise the portable fallback without native builds
+        run: |
+          python -B studio/tool.py seed
+          python -B Characters/Tests/test_files.py
+          python -B Variants/Tests/test_plans.py
+          python -B Characters/verify.py --json

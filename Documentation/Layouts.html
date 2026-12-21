@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start points and layout variants · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="guide.css"></head><body>
+<header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group"><a href="#try-a-start-point">Grid</a><a href="#compare-revisions">Revisions</a><a href="#with-an-assistant">MCP</a></div></nav></header>
+<main class="reference"><h1 id="start-points-and-layout-variants">Start points and layout variants</h1>
+<h2 id="try-a-start-point">Try a start point</h2>
+<p>Open <strong>Projects → Godot 3D → Sun Gate</strong>, press <strong>F6</strong> and select <strong>Start points</strong>. The grid tests the draft in the current view. Pan or zoom and choose <strong>Recheck view</strong> to test another area. Hover over a point to see the position and support details.</p>
+<p><img alt="The Sun Gate plan with candidate positions" src="Start-points.png" /></p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filled dot</td>
+<td>Supported and clear under the template's player bounds</td>
+<td>Click to place the start in the draft. Ctrl+Z undoes it.</td>
+</tr>
+<tr>
+<td>Cross</td>
+<td>The template bounds intersect an obstacle</td>
+<td>Check nearby objects and the player's size.</td>
+</tr>
+<tr>
+<td>Ring</td>
+<td>No support detected at that height</td>
+<td>Look for a floor, change the view or inspect the elevation.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose <strong>Back to layout</strong>, save a version and try it with F5. Check the first jump, the camera and the route. A clear point only answers a local geometry question. It cannot establish that the goal is reachable. Native collision shapes, moving objects and custom gameplay need their own playtest. The 2D view uses a side projection. A 3D view tests the X/Z plane at the current start height.</p>
+<h2 id="compare-revisions">Compare revisions</h2>
+<p>Run from the root in PowerShell. The sample files contain 16 independent gate variations and 48 player positions. Every candidate starts from the same saved Atrium layout. The commands return reports without saving an edit.</p>
+<pre><code class="language-powershell">.\studio.cmd seed
+$batch = .\variants.cmd Atrium Variants\Gates.json --summary | ConvertFrom-Json
+$batch.variants | Select-Object -First 2
+.\variants.cmd Atrium Variants\Spawn.json --expected $batch.base_hash --summary
+</code></pre>
+<p>A batch is a JSON array. Each element is an array of <a href="Interface.html#working-with-projects">layout operations</a>. Supply at most 256 candidates and 8,192 operations total. Omit <code>--summary</code> for detailed differences. Review <code>ok</code>, warnings and revision hashes. Use the selected operation list with <code>studio.cmd plan</code> and <code>studio.cmd fork</code> to create a separate playable project. Pass the reviewed hash with <code>--expected</code>. A stale revision stops the operation.</p>
+<h2 id="with-an-assistant">With an assistant</h2>
+<p>Use <code>spawn_candidates</code> to read a saved project and <code>change_plan_many</code> to compare alternatives. A custom view is <code>[minX, maxX, minY, maxY]</code> for 2D or <code>[minX, maxX, minZ, maxZ]</code> for 3D, in meters. Request detailed results for up to 16 alternatives at once. Unsaved edits in the desktop are visible to its grid only.</p>
+<blockquote>
+<p>Read Atrium and show me three supported starts near the entrance. Compare the same gate from each position. Explain your pick and leave the project unchanged.</p>
+</blockquote>
+<p>The <a href="Benchmarks.html">benchmark report</a> covers request time and in-memory work separately. The <a href="Interface.html#optional-mcp-setup">local MCP guide</a> explains setup and permissions.</p></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>

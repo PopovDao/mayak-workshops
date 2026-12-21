@@ -1,0 +1,42 @@
+{
+  "source": "Warden-Motion.glb",
+  "targets": {
+    "godot": {
+      "primary": "Godot/Character-godot.glb",
+      "sha256": "ea064566661426c423f742e1ccb9e30d505e354f4c38bea2992b655b93b438c0",
+      "glb": "Godot/Character-godot.glb",
+      "profile": "godot",
+      "clips": 12,
+      "bones": 52,
+      "triangles": 61276,
+      "glb_errors": 0,
+      "glb_warnings": 0
+    },
+    "unity": {
+      "primary": "Unity/Mayak_Unity.fbx",
+      "sha256": "ebbb54e2370e97b789417197be5dd0ed976de521b7716723d0b125eedcda77a9",
+      "glb": "Unity/Character-mixamo.glb",
+      "profile": "mixamo",
+      "clips": 12,
+      "bones": 52,
+      "triangles": 61276,
+      "glb_errors": 0,
+      "glb_warnings": 0
+    },
+    "unreal": {
+      "primary": "Unreal/Character-ue5.glb",
+      "sha256": "9a862a0372ad1f34c7b60e0877dbe03e467973a6f087f5b1a7c67804b3534080",
+      "glb": "Unreal/Character-ue5.glb",
+      "profile": "ue5",
+      "clips": 12,
+      "bones": 52,
+      "triangles": 61276,
+      "glb_errors": 0,
+      "glb_warnings": 0
+    }
+  },
+  "scope": "Files are ready to import. The destination project was not changed.",
+  "source_copyright": "Warden / MPFB and MakeHuman CC0 garments by Donitz and Rehman Polanski. Mayak original fittings.",
+  "input_bin_sha256": "b4e05c2d99eae9fca004cbbad5545b3ecd0698931659cb960211d99ef596d4cb",
+  "seconds": 13.682
+}

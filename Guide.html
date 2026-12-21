@@ -3,10 +3,10 @@
 <title>First project · Mayak Workshops</title><link rel="icon" href="Hub/art/mark.svg"><link rel="stylesheet" href="Documentation/guide.css"></head>
 <body>
 <header><nav><a class="brand" href="Guide.html"><img src="Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group">
-<a href="#first">First project</a><a href="#gate">Gate experiment</a><a href="#engines">Engines</a><a href="Documentation/Interface.html">Reference ↗</a></div></nav></header>
+<a href="#first">First project</a><a href="#gate">Gate experiment</a><a href="#engines">Engines</a><a href="Characters/Guide.html">Characters</a><a href="Documentation/Interface.html">Reference ↗</a></div></nav></header>
 <main>
 <div class="intro">
-<div><small>Field guide &nbsp; / &nbsp; 1.2</small><h1>How wide should a gate be?</h1>
+<div><small>Field guide &nbsp; / &nbsp; 1.3</small><h1>How wide should a gate be?</h1>
 <p>Run a short course. Move the stonework, build a second version and feel the difference on your next run.</p>
 <a class="button" href="#first">Start with Sun Gate ↓</a></div>
 <figure><img src="Hub/art/g3.png" alt="A small guide faces a sunlit gate between two rows of columns."><figcaption>Sun Gate &nbsp; / &nbsp; Godot 3D game camera</figcaption></figure>
@@ -32,6 +32,11 @@
 <div><p>In the project list choose <strong>Edit plan</strong>. Click a block and move it. Drag with the right button to pan and use the wheel to zoom. Hold <kbd>Alt</kbd> for free movement. <kbd>Ctrl</kbd> + <kbd>Z</kbd> reverses the last edit.</p>
 <p>Choose <strong>Save version</strong>. Open the new copy and try reaching the same light. When the route feels good, keep that copy as your starting point.</p>
 <p class="hint">Changes to the existing named objects can also go to the editor for review. Use a new version for structural changes.</p></div></div></section>
+<section id="starts"><div class="grid"><div><small>Start points</small><h2>Where can you land?</h2>
+<p>Press <kbd>F6</kbd> and choose <strong>Start points</strong>. Try a filled dot near the gate. A cross marks a collision and a ring means there is no support at the current height.</p>
+<p>Click a supported point and try <kbd>Ctrl</kbd> + <kbd>Z</kbd>. Save a version and run it to check the first jump and the route to the exit.</p>
+<a href="Documentation/Layouts.html">How the grid works →</a></div>
+<figure><a href="Documentation/Start-points.png"><img src="Documentation/Start-points.png" alt="Start position checks in Sun Gate."></a><figcaption>Sun Gate · Current height, 192 samples in this view</figcaption></figure></div></section>
 <section id="gate"><div class="kicker">03 &nbsp; / &nbsp; Compare</div><h2>Widen the entrance</h2>
 <p>Move the slider to compare the original gate with the ten changes in <a href="Examples/widen.json">widen.json</a>. The two posts, bases, crowns and lamps move outward. The two top beams grow to fit.</p>
 <figure><div class="compare" id="compare">
@@ -63,6 +68,9 @@ $plan.diff.edited
 <p><strong>“Read Atrium. Suggest a gate wide enough for two players to pass side by side. Show me the exact objects that would move, and wait for me to decide before you write anything.”</strong></p>
 <p class="hint">The connected client can send project data to a model provider. Keep sensitive projects separate. The desktop tools work without an AI client.</p>
 <a class="button" href="Documentation/Interface.html">Open the reference →</a></section>
+<section class="grid"><figure><a href="Characters/Guide.html"><img src="Documentation/Characters.png" alt="Warden on the character stage."></a></figure>
+<div><small>Character workshop</small><h2>Try a different silhouette</h2><p>Pause a spell, compare two costumes, then import the animated model in your editor.</p>
+<a class="button" href="Characters/Guide.html">Open the character guide →</a><p class="hint"><a href="Documentation/Benchmarks.html">Read the performance measurements</a></p></div></section>
 </main>
 <footer><span>Mayak Workshops &nbsp; · &nbsp; Offline guide</span><div class="group"><a href="THIRD_PARTY_NOTICES.md">Credits</a><a href="LICENSE">License</a><a href="#first">Back to start ↑</a></div></footer>
 <script>const split=document.getElementById("split");function move(){document.getElementById("compare").style.setProperty("--split",split.value+"%")}split.addEventListener("input",move);move()</script>

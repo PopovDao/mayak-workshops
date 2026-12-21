@@ -19,7 +19,7 @@ def health(refresh=False):
     engines=pj.probe(refresh)
     for k,v in engines.items():
         v.update(template=(pj.PRE/k).is_dir(),label=LABELS[k])
-    return {"version":"1.2.0","root":str(pj.BASE),"editors":engines,
+    return {"version":"1.3.0","root":str(pj.BASE),"editors":engines,
             "mcp":str(pj.BASE/"mcp.cmd"),"python":sys.executable,
             "twinmotion":str(actions.twinmotion_exe() or ""),
             "blender":str(actions.blender_exe() or ""),"godot_windows_export":(pj.TEMPLATES/"windows_release_x86_64.exe").is_file()}

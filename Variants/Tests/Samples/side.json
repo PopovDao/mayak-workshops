@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "scenery": true,
+  "dimension": "2d",
+  "title": "Sunset Line",
+  "theme": "dusk",
+  "movement": {
+    "speed": 5.5,
+    "jump": 8.4,
+    "gravity": 22.0,
+    "dash": 11.0
+  },
+  "items": [
+    {
+      "id": "PlayerStart",
+      "kind": "spawn",
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "size": [
+        0.69,
+        1.22,
+        1
+      ],
+      "color": "FFE1A1",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Sill",
+      "kind": "box",
+      "position": [
+        -1,
+        -1.5,
+        0
+      ],
+      "size": [
+        11,
+        3,
+        1
+      ],
+      "color": "254154",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Pier",
+      "kind": "box",
+      "position": [
+        6.7,
+        -0.72,
+        0
+      ],
+      "size": [
+        2.87,
+        3,
+        1
+      ],
+      "color": "314859",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Dock",
+      "kind": "box",
+      "position": [
+        11.85,
+        -0.15,
+        0
+      ],
+      "size": [
+        4.8,
+        3,
+        1
+      ],
+      "color": "253D52",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Lift",
+      "kind": "box",
+      "position": [
+        16.7,
+        -1.38,
+        0
+      ],
+      "size": [
+        2.95,
+        3,
+        1
+      ],
+      "color": "2C4858",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Terminal",
+      "kind": "box",
+      "position": [
+        23.15,
+        -1.5,
+        0
+      ],
+      "size": [
+        8.4,
+        3,
+        1
+      ],
+      "color": "294757",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "BeaconBase",
+      "kind": "box",
+      "position": [
+        -3.82,
+        1.14,
+        0
+      ],
+      "size": [
+        2.8,
+        0.34,
+        1
+      ],
+      "color": "6D5848",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Balcony",
+      "kind": "box",
+      "position": [
+        1.23,
+        2.87,
+        0
+      ],
+      "size": [
+        3.01,
+        0.31,
+        1
+      ],
+      "color": "82644E",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Roof",
+      "kind": "box",
+      "position": [
+        -2,
+        3.86,
+        0
+      ],
+      "size": [
+        2.46,
+        0.36,
+        1
+      ],
+      "color": "856850",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Loft",
+      "kind": "box",
+      "position": [
+        12.3,
+        3.72,
+        0
+      ],
+      "size": [
+        3.0,
+        0.26,
+        1
+      ],
+      "color": "846148",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Arch",
+      "kind": "box",
+      "position": [
+        -5.2,
+        1.02,
+        0
+      ],
+      "size": [
+        0.25,
+        2.05,
+        1
+      ],
+      "color": "BD7841",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Lantern",
+      "kind": "lamp",
+      "position": [
+        -5.2,
+        2.26,
+        0
+      ],
+      "size": [
+        0.45,
+        0.69,
+        1
+      ],
+      "color": "FFE3A0",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "PierLight",
+      "kind": "lamp",
+      "position": [
+        14.0,
+        2.04,
+        0
+      ],
+      "size": [
+        0.33,
+        0.46,
+        1
+      ],
+      "color": "FFAB59",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "First",
+      "kind": "mark",
+      "position": [
+        3.54,
+        0.78,
+        0
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Gap",
+      "kind": "mark",
+      "position": [
+        6.68,
+        1.47,
+        0
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Arrival",
+      "kind": "mark",
+      "position": [
+        11.8,
+        2.17,
+        0
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "End",
+      "kind": "mark",
+      "position": [
+        24.2,
+        0.87,
+        0
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    }
+  ]
+}

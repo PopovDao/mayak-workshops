@@ -1,0 +1,66 @@
+{
+  "target": "unity",
+  "source": "Character-mixamo.glb",
+  "take": "*",
+  "fps": 30,
+  "frames": null,
+  "before": {
+    "joints": 52,
+    "meshes": 1,
+    "triangles": 61276,
+    "invalid_faces": 0,
+    "materials": [
+      "Antique brass",
+      "Bronze",
+      "Brushed steel",
+      "Deep wool",
+      "Enamel",
+      "Mantle",
+      "Midnight",
+      "Oxblood",
+      "Shadow"
+    ],
+    "unbound": 0,
+    "no_faces": 0,
+    "bad_coordinates": 0
+  },
+  "blender": "5.2.3 LTS",
+  "roundtrip": {
+    "joints": 52,
+    "meshes": 1,
+    "triangles": 61276,
+    "invalid_faces": 0,
+    "materials": [
+      "Antique brass",
+      "Bronze",
+      "Brushed steel",
+      "Deep wool",
+      "Enamel",
+      "Mantle",
+      "Midnight",
+      "Oxblood",
+      "Shadow"
+    ],
+    "unbound": 0,
+    "no_faces": 0,
+    "bad_coordinates": 0
+  },
+  "roundtrip_clips": {
+    "Mayak_Attack": 47,
+    "Mayak_Block": 38,
+    "Mayak_Cast": 16,
+    "Mayak_Channel": 63,
+    "Mayak_Combo": 131,
+    "Mayak_Dash": 34,
+    "Mayak_Hit": 26,
+    "Mayak_Idle": 76,
+    "Mayak_Interact": 61,
+    "Mayak_Jog": 29,
+    "Mayak_Sprint": 21,
+    "Mayak_Walk": 41
+  },
+  "copyright": "Warden / MPFB and MakeHuman CC0 garments by Donitz and Rehman Polanski. Mayak original fittings.",
+  "original": "Warden-Motion.glb",
+  "scope": "Verified in Blender. Review avatar mapping, materials, root motion and hand contacts in the destination editor.",
+  "motion_source": "Quaternius Universal Animation Library / CC0 1.0"
+}

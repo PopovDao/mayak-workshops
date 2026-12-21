@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character workshop · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="../Documentation/guide.css"></head>
+<body><header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a>
+<div class="group"><a href="#pose">Compare</a><a href="#inspect">Inspect</a><a href="#engines">Export</a><a href="../Documentation/Character-tools.html">Setup ↗</a></div></nav></header>
+<main>
+<div class="intro"><div><small>Character workshop &nbsp; / &nbsp; 1.3</small>
+<h1>Hold the pose.</h1>
+<p>How well does the open hand read against the shoulder? Compare two costumes at the same instant, then check the silhouette from your game camera.</p>
+<a class="button" href="#pose">Compare two finishes ↓</a></div>
+<figure><a href="../Documentation/Characters.png"><img src="../Documentation/Characters.png" alt="Warden in a blue robe on the character stage."></a>
+<figcaption>The Warden &nbsp; / &nbsp; 52 joints &nbsp; · &nbsp; 12 clips</figcaption></figure></div>
+<section id="pose"><div class="kicker">01 &nbsp; / &nbsp; Compare</div><h2>One cast, two palettes</h2>
+<p>Drag the slider across these two captures. Both show the Cast animation paused at the same point. Watch the casting hand, the hood and the tip of the staff.</p>
+<figure><div id="compare" class="compare"><img src="../Documentation/Tide.png" alt="Warden reaching forward in blue and gold."><img src="../Documentation/Ember.png" alt="The same cast in dark red and gold."></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Portion of the blue Warden visible">
+<div class="legend"><a href="../Documentation/Tide.png">WARDEN</a><a href="../Documentation/Ember.png">EMBER</a></div></figure>
+<h3>Try it in Mayak</h3>
+<ol><li>Choose <strong>Characters</strong>. Once Warden loads, click <strong>Ember</strong>. This puts both models in the comparison cache.</li>
+<li>Select <strong>Cast</strong>, press <kbd>Space</kbd> to pause and drag the timeline to about 0.26 seconds. Use <kbd>←</kbd> and <kbd>→</kbd> to step by 1/30 second.</li>
+<li>Press <kbd>Tab</kbd> or click <strong>Compare</strong>. Switch back and forth. Try <strong>In game</strong> to inspect the costume from above. The camera button saves a local PNG to <code>Characters/Captures</code>.</li></ol>
+</section>
+<section id="inspect"><div class="kicker">02 &nbsp; / &nbsp; Inspect</div><h2>Bring a character of your own</h2><div class="grid"><div>
+<p>Drop a trusted GLB onto the window or press <kbd>Ctrl</kbd> + <kbd>O</kbd>. Embed geometry and images in the file. Review the checks before making a copy.</p>
+<p>Use <strong>Bones</strong> to inspect joint placement. Select an existing clip and scrub through it. Adding sample motion requires a compatible rig. Renaming joints keeps the original rest pose.</p></div>
+<div><h3>Camera and playback</h3><ul><li>Drag to orbit. Use the wheel to zoom and right-drag to pan.</li>
+<li>Press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> for body, game and detail views. <kbd>F</kbd> frames the body again.</li>
+<li><kbd>B</kbd> toggles bones. <kbd>↑</kbd> and <kbd>↓</kbd> change clips.</li></ul></div></div></section>
+<section id="engines"><div class="kicker">03 &nbsp; / &nbsp; Export</div><h2>Check the result in your editor</h2>
+<p>For a quick import, copy the matching file below from <code>Characters/Example</code> into a test project. You can use the supplied files without installing Blender. Choose <strong>Export</strong> for a fresh package under <code>Characters/Results</code>.</p>
+<div class="scroller"><table><thead><tr><th>Engine</th><th>Ready to import</th><th>First check</th></tr></thead><tbody>
+<tr><td>Godot</td><td><a href="Example/Godot/Character-godot.glb">Character-godot.glb</a></td><td>Open the inherited scene and play Walk in AnimationPlayer.</td></tr>
+<tr><td>Unity</td><td><a href="Example/Unity/Mayak_Unity.fbx">Mayak_Unity.fbx</a></td><td>Use Humanoid and Create From This Model. Apply and inspect the Avatar. New FBX exports require Blender.</td></tr>
+<tr><td>Unreal</td><td><a href="Example/Unreal/Character-ue5.glb">Character-ue5.glb</a></td><td>Import with Interchange, create a skeleton and play an animation sequence.</td></tr>
+</tbody></table></div>
+<h3>Next steps</h3><p><a href="../Documentation/Character-tools.html">Configure Blender, MPFB or Humanoit</a> · <a href="../Documentation/Benchmarks.html">See measurements</a> · <a href="../Documentation/Interface.html#optional-mcp-setup">Connect an MCP client</a></p>
+<p class="hint">Use a copy when testing a new rig. Check materials, deformations, scale and foot contact in your target engine. Read the <a href="Notices/Materials.md">asset credits</a> before distribution.</p></section>
+</main><footer><a href="../Guide.html">← First project</a><a href="#">Back to top ↑</a></footer>
+<script>
+const split = document.getElementById("split")
+function move() {document.getElementById("compare").style.setProperty("--split",split.value+"%")}
+split.addEventListener("input",move)
+move()
+</script></body></html>

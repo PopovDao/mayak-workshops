@@ -5,6 +5,7 @@ var source_doc = {}
 var plan_doc = {}
 var plan_hash = ""
 var active_id = ""
+var grid_result = {}
 var plan_key = ""
 var old_steps = []
 var zoom_step = 24.
@@ -28,6 +29,7 @@ func init_fields():
 		fields[id]=e
 
 func init_layout(data):
+	grid_result={}
 	source_doc=data.scene.duplicate(true)
 	plan_doc=source_doc.duplicate(true)
 	plan_hash=data.hash
@@ -92,6 +94,9 @@ func number(s):
 	return str(snapped(float(s),.00001))
 
 func update_fields():
+	if grid_result:
+		hide_layout()
+		return
 	if plan_doc.is_empty():return
 	var n=part(active_id)
 	if n:
@@ -170,6 +175,7 @@ func stash():
 	if old_steps.size()>64:old_steps.pop_front()
 
 func undo_step():
+	if grid_result:exit_grid()
 	if old_steps.is_empty():return
 	var undo=old_steps.pop_back()
 	plan_doc=undo[0]
@@ -262,6 +268,9 @@ func plan_input(e):
 			offset+=v-unproject(e.position)
 			queue_redraw()
 			return
+		if grid_result and e.button_index==MOUSE_BUTTON_LEFT and not Input.is_key_pressed(KEY_SPACE):
+			stage_point(e.position)
+			return
 		drag_start=e.position
 		var selected=find_part(e.position)
 		if (e.button_index==MOUSE_BUTTON_LEFT and selected) and not Input.is_key_pressed(KEY_SPACE):
@@ -276,6 +285,11 @@ func plan_input(e):
 		queue_redraw()
 
 func plan_click(k,v):
+	if k in ["startgrid","stopgrid","resample"]:
+		if k=="resample" or not grid_result:request_grid()
+		else:exit_grid()
+		return
+	if grid_result and k not in ["fit","grid"]:exit_grid()
 	var n=part(active_id)
 	match k:
 		"item":
@@ -334,12 +348,16 @@ func draw_plan():
 		if is_flat() and spec[0]=="pillar":continue
 		btn("pe:new:"+spec[0],x,96,spec[2],41,spec[1],"base","plus")
 		x+=spec[2]+10
+	btn("pe:startgrid",553,96,142,41,"Start points","light" if grid_result else "base","","Check support and obstacles in this view")
 	btn("pe:grid",707,96,185,41,"Grid  0.25 m" if grid_snap else "Free drag","light" if grid_snap else "base","grid")
 	btn("pe:fit",904,96,146,41,"Fit","base")
 	tx(1076,122,"Side view" if is_flat() else "Top view",17,MUTED,205,1)
 	tx(1296,122,"X, Y" if is_flat() else "X, Z",17,GREEN,126,1,HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_canvas()
 	box(1072,154,376,682,PANEL,15,EDGE)
+	if grid_result:
+		draw_grid_card()
+		return
 	btn("pe:item",1095,175,146,41,"Object","base" if not plan_settings else "dim")
 	btn("pe:settings",1251,175,171,41,"Scene","base" if plan_settings else "dim")
 	if plan_settings:
@@ -362,9 +380,13 @@ func draw_plan():
 			tx(1096,467,"Yaw, °",15,MUTED)
 			tx(1255,467,"Colour HEX",15,MUTED)
 			box(1375,449,22,22,Color(n.color),5)
-			btn("pe:solid",1096,538,306,44,"Collisions on" if n.solid else "Collisions off","light" if n.solid else "base","","",n.kind not in ["spawn","mark","lamp"])
-			btn("pe:dup",1096,600,154,42,"Copy","base","copy","",n.kind!="spawn")
-			btn("pe:del",1262,600,140,42,"Remove","warn","","From copy only",n.kind!="spawn")
+			if n.kind=="spawn":
+				btn("pe:startgrid",1096,541,306,47,"Check start points","light","grid")
+				tx(1096,622,"Find clear ground for the player",15,MUTED,311)
+			else:
+				btn("pe:solid",1096,538,306,44,"Collisions on" if n.solid else "Collisions off","light" if n.solid else "base","","",n.kind not in ["spawn","mark","lamp"])
+				btn("pe:dup",1096,600,154,42,"Copy","base","copy","",n.kind!="spawn")
+				btn("pe:del",1262,600,140,42,"Remove","warn","","From copy only",n.kind!="spawn")
 			row(1096,667,1418,667)
 			para(1096,698,306,"Changes stay in your draft until you save a new version. The original project is preserved.",16,MUTED,6)
 	if edit_warning:tx(1096,811,edit_warning,14,RED,310)
@@ -393,14 +415,15 @@ func draw_canvas():
 		return sa.x*sa.y>sb.x*sb.y)
 	for n in order:
 		if n.id!=active_id:shape(n,false)
-	shape(part(active_id),true)
+	shape(part(active_id),not grid_result)
+	if grid_result:plot_grid()
 	# Mask the plan strictly to the canvas. The toolbar is redrawn by separate layers.
 	box(0,154,32,682,PAGE,0)
 	box(1050,154,22,682,PAGE,0)
 	draw_rect(CANVAS,EDGE,false,1)
 	box(48,169,146,33,DARK,5)
 	tx(61,192,str(snapped(grid,.001))+" m  /  cell",14,MUTED,125)
-	if CANVAS.has_point(mouse):
+	if CANVAS.has_point(mouse) and not grid_result:
 		var v=unproject(mouse)
 		box(806,789,226,33,DARK,6)
 		center(806,812,226,"%.2f    ·    %.2f m" % [v.x,-v.y],15,GREEN)
@@ -436,3 +459,107 @@ func shape(n,selected):
 		var yy=clampf(p.y-minf(60.,half.y+36),161,794)
 		box(xx,yy,txw,27,GOLD,5)
 		center(xx,yy+19,txw,n.id,14,INK,1)
+
+# Candidate previews operate on the draft. A click only stages an ordinary, undoable move.
+func exit_grid():
+	grid_result={}
+	grabbing=""
+	edit_warning=""
+	update_fields()
+	queue_redraw()
+
+func request_grid():
+	if get("job"):return
+	grabbing=""
+	edit_warning=""
+	var a=unproject(CANVAS.position+Vector2(28,32))
+	var b=unproject(CANVAS.end-Vector2(28,32))
+	call("send",{"action":"spawn-grid","name":plan_key,"ops":operations(),"expected":plan_hash,
+		"view":[a.x,b.x,-b.y,-a.y],"snap":grid_snap})
+
+func show_grid(d):
+	if d.project!=plan_key or d.base_hash!=plan_hash:return
+	grid_result=d
+	active_id=d.spawn
+	plan_settings=false
+	grabbing=""
+	hide_layout()
+	queue_redraw()
+
+func grid_near(p):
+	if not grid_result or not CANVAS.has_point(p):return {}
+	var candidate={}
+	var distance=15.
+	for entry in grid_result.rows:
+		var q=project_xy(axes(entry.position))
+		if not CANVAS.grow(-9).has_point(q):continue
+		var d=q.distance_to(p)
+		if d<distance:
+			candidate=entry
+			distance=d
+	return candidate
+
+func stage_point(p):
+	var point=grid_near(p)
+	if point and point.state=="clear":
+		var spawn=part(grid_result.spawn)
+		if spawn.position!=point.position:
+			stash()
+			spawn.position=point.position.duplicate()
+		exit_grid()
+
+func dot_mark(p,status,hilite=false):
+	if hilite:draw_circle(p,11.5,Color("ffe1a2"),false,1.8,true)
+	if status=="clear":
+		draw_circle(p,6.9,DARK,true,-1,true)
+		draw_circle(p,4.45,GREEN,true,-1,true)
+	elif status=="block":
+		draw_circle(p,6.25,Color("371f24"),true,-1,true)
+		draw_line(p-Vector2(2.6,2.6),p+Vector2(2.6,2.6),RED,2.0,true)
+		draw_line(p-Vector2(-2.6,2.6),p+Vector2(-2.6,2.6),RED,2.0,true)
+	else:
+		draw_circle(p,3.5,Color("94a3ae"),false,1.5,true)
+
+func plot_grid():
+	var near=grid_near(mouse)
+	draw_rect(CANVAS,Color(.02,.05,.09,.38))
+	for point in grid_result.rows:
+		var pos=project_xy(axes(point.position))
+		if CANVAS.grow(-12).has_point(pos):dot_mark(pos,point.state,point==near)
+	var spawn=project_xy(axes(part(grid_result.spawn).position))
+	if CANVAS.grow(-13).has_point(spawn):
+		draw_circle(spawn,10.2,GOLD,false,2.3,true)
+		draw_circle(spawn,2.5,GOLD,true,-1,true)
+
+func draw_grid_card():
+	var data=grid_result
+	var stats=data.counts
+	tx(1099,203,"Start points",25,FG,310,1)
+	var caption="Platform tops" if data.flat else "At player height  ·  %.2f m"%data.height
+	tx(1099,233,caption,16,MUTED,315)
+	var index=0
+	for item in [["clear","Supported",GREEN],["block","Blocked",RED],["gap","No support",MUTED]]:
+		var y=282+index*39
+		dot_mark(Vector2(1108,y-6),item[0])
+		tx(1128,y,item[1],17,FG,219)
+		tx(1348,y,str(int(stats.get(item[0],0))),18,item[2],67,1,HORIZONTAL_ALIGNMENT_RIGHT)
+		index+=1
+	row(1098,385,1421,385)
+	var h=grid_near(mouse)
+	if h:
+		var ok=h.state=="clear"
+		var tone=GREEN if ok else (RED if h.state=="block" else MUTED)
+		var what="Support" if ok else ("Blocked by" if h.state=="block" else "Check the floor")
+		tx(1099,423,what+"  ·  "+str(h.object) if h.object else what,17,tone,316,1)
+		var v=h.position
+		tx(1099,454,("X %.2f    Y %.2f"%[v[0],v[1]])+("" if is_flat() else "    Z %.2f"%v[2]),16,FG,318)
+		para(1099,491,303,"Click to move the start in this draft. Ctrl+Z undoes the move." if ok else "Choose a green point or edit the layout and check again.",16,MUTED,4)
+	else:
+		tx(1099,423,"Select a green point",18,FG,307,1)
+		para(1099,459,310,"Hover for coordinates. A click changes the draft. A gold ring marks the current start.",16,MUTED,5)
+	btn("pe:resample",1098,571,319,43,"Recheck view","base","refresh","Use the current camera bounds")
+	btn("pe:stopgrid",1098,623,319,43,"Back to layout","light","back","Esc")
+	para(1099,706,309,"Checks character bounds and floor support. Play the level to check that the goal is reachable.",15,MUTED,4)
+	var title="Rust" if data.backend=="rust" else "Python"
+	tx(1099,807,"%d points  ·  %s  ·  %.1f ms"%[data.rows.size(),title,data.elapsed_ms],15,BLUE,315)
+	tx(36,872,"Click    place player      ·      Right drag    pan      ·      Wheel    zoom      ·      Esc    exit preview",16,MUTED,1392)

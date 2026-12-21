@@ -4,6 +4,12 @@ import markdown
 
 DOCS = Path(__file__).resolve().parents[1] / "Documentation"
 SECTIONS = {
+    "Character-tools": ("Character setup", [("Sample","try-the-sample"),("Import","engine-imports"),
+                                             ("Setup","optional-setup"),("Verify","checks-and-limits")]),
+    "Layouts": ("Start points and layout variants", [("Grid","try-a-start-point"),("Revisions","compare-revisions"),
+                                                     ("MCP","with-an-assistant")]),
+    "Benchmarks": ("Performance measurements", [("Requests","end-to-end-requests"),
+                                                ("Timings","where-time-goes"),("Repeat","repeat-the-tests")]),
     "Interface": ("Command reference", [("Settings","local-settings"),("Projects","working-with-projects"),
                                          ("Coordinates","coordinate-contract"),("MCP","optional-mcp-setup")]),
     "Twinmotion": ("Twinmotion review", [("Overview","choose-a-path"),("Prepare","prepare-a-layout"),

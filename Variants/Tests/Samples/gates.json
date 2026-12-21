@@ -1,0 +1,1329 @@
+{
+  "version": 1,
+  "scenery": true,
+  "dimension": "3d",
+  "title": "Sun Gate",
+  "theme": "dawn",
+  "movement": {
+    "speed": 5.5,
+    "jump": 8.4,
+    "gravity": 22.0,
+    "dash": 11.0
+  },
+  "items": [
+    {
+      "id": "PlayerStart",
+      "kind": "spawn",
+      "position": [
+        0,
+        0.02,
+        -5
+      ],
+      "size": [
+        0.71,
+        1.64,
+        0.71
+      ],
+      "color": "2AC4BE",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Foundation",
+      "kind": "box",
+      "position": [
+        0,
+        -0.39,
+        3
+      ],
+      "size": [
+        24,
+        0.78,
+        28
+      ],
+      "color": "615D64",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftPlatform",
+      "kind": "box",
+      "position": [
+        -9,
+        0.55,
+        3
+      ],
+      "size": [
+        5.0,
+        1.1,
+        28
+      ],
+      "color": "996955",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftEdge",
+      "kind": "box",
+      "position": [
+        -6.7,
+        0.14,
+        2
+      ],
+      "size": [
+        0.28,
+        0.28,
+        24
+      ],
+      "color": "F1BC79",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left0Pillar",
+      "kind": "pillar",
+      "position": [
+        -7.7,
+        3.26,
+        -7
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left0Top",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.5,
+        -7
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left0Rim",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.23,
+        -7
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left0Light",
+      "kind": "lamp",
+      "position": [
+        -7.7,
+        6.09,
+        -7
+      ],
+      "size": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "color": "FFCE6C",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Left1Pillar",
+      "kind": "pillar",
+      "position": [
+        -7.7,
+        3.26,
+        -1
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left1Top",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.5,
+        -1
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left1Rim",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.23,
+        -1
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left2Pillar",
+      "kind": "pillar",
+      "position": [
+        -7.7,
+        3.26,
+        5
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left2Top",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.5,
+        5
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left2Rim",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.23,
+        5
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left2Light",
+      "kind": "lamp",
+      "position": [
+        -7.7,
+        6.09,
+        5
+      ],
+      "size": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "color": "FFCE6C",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Left3Pillar",
+      "kind": "pillar",
+      "position": [
+        -7.7,
+        3.26,
+        11
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left3Top",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.5,
+        11
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left3Rim",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.23,
+        11
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left4Pillar",
+      "kind": "pillar",
+      "position": [
+        -7.7,
+        3.26,
+        16
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left4Top",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.5,
+        16
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left4Rim",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.23,
+        16
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Left4Light",
+      "kind": "lamp",
+      "position": [
+        -7.7,
+        6.09,
+        16
+      ],
+      "size": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "color": "FFCE6C",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "LeftBeam",
+      "kind": "box",
+      "position": [
+        -7.7,
+        5.97,
+        4.5
+      ],
+      "size": [
+        0.89,
+        0.48,
+        24
+      ],
+      "color": "5D6460",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftPost",
+      "kind": "box",
+      "position": [
+        -2.75,
+        2.47,
+        5.6
+      ],
+      "size": [
+        1.12,
+        4.94,
+        1.43
+      ],
+      "color": "B86042",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftCrown",
+      "kind": "box",
+      "position": [
+        -2.75,
+        4.67,
+        5.6
+      ],
+      "size": [
+        1.9,
+        0.49,
+        1.92
+      ],
+      "color": "E9B269",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftStand",
+      "kind": "box",
+      "position": [
+        -2.75,
+        0.67,
+        5.6
+      ],
+      "size": [
+        1.8,
+        1.34,
+        2.12
+      ],
+      "color": "516166",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftSconce",
+      "kind": "lamp",
+      "position": [
+        -2.75,
+        2.23,
+        4.67
+      ],
+      "size": [
+        0.5,
+        0.94,
+        0.5
+      ],
+      "color": "FFBE62",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "LeftBollard",
+      "kind": "pillar",
+      "position": [
+        -3.9,
+        0.54,
+        -3.5
+      ],
+      "size": [
+        0.92,
+        1.08,
+        0.92
+      ],
+      "color": "315254",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftBowl",
+      "kind": "lamp",
+      "position": [
+        -3.9,
+        1.27,
+        -3.5
+      ],
+      "size": [
+        0.75,
+        0.47,
+        0.75
+      ],
+      "color": "F5AD56",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "LeftBox",
+      "kind": "box",
+      "position": [
+        -4.46,
+        0.57,
+        1
+      ],
+      "size": [
+        1.81,
+        1.14,
+        2.64
+      ],
+      "color": "416568",
+      "yaw": -23,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftCap",
+      "kind": "box",
+      "position": [
+        -4.46,
+        1.18,
+        1
+      ],
+      "size": [
+        1.91,
+        0.09,
+        2.74
+      ],
+      "color": "E0A463",
+      "yaw": -23,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftGate",
+      "kind": "box",
+      "position": [
+        -4.29,
+        2.31,
+        14.3
+      ],
+      "size": [
+        2.26,
+        4.62,
+        2.52
+      ],
+      "color": "A85F48",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "LeftLine",
+      "kind": "box",
+      "position": [
+        -1.72,
+        0.007,
+        1
+      ],
+      "size": [
+        0.105,
+        0.018,
+        22
+      ],
+      "color": "F3CB89",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "RightPlatform",
+      "kind": "box",
+      "position": [
+        9,
+        0.55,
+        3
+      ],
+      "size": [
+        5.0,
+        1.1,
+        28
+      ],
+      "color": "996955",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightEdge",
+      "kind": "box",
+      "position": [
+        6.7,
+        0.14,
+        2
+      ],
+      "size": [
+        0.28,
+        0.28,
+        24
+      ],
+      "color": "F1BC79",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right0Pillar",
+      "kind": "pillar",
+      "position": [
+        7.7,
+        3.26,
+        -7
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right0Top",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.5,
+        -7
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right0Rim",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.23,
+        -7
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right0Light",
+      "kind": "lamp",
+      "position": [
+        7.7,
+        6.09,
+        -7
+      ],
+      "size": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "color": "FFCE6C",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Right1Pillar",
+      "kind": "pillar",
+      "position": [
+        7.7,
+        3.26,
+        -1
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right1Top",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.5,
+        -1
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right1Rim",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.23,
+        -1
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right2Pillar",
+      "kind": "pillar",
+      "position": [
+        7.7,
+        3.26,
+        5
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right2Top",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.5,
+        5
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right2Rim",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.23,
+        5
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right2Light",
+      "kind": "lamp",
+      "position": [
+        7.7,
+        6.09,
+        5
+      ],
+      "size": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "color": "FFCE6C",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Right3Pillar",
+      "kind": "pillar",
+      "position": [
+        7.7,
+        3.26,
+        11
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right3Top",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.5,
+        11
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right3Rim",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.23,
+        11
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right4Pillar",
+      "kind": "pillar",
+      "position": [
+        7.7,
+        3.26,
+        16
+      ],
+      "size": [
+        1.13,
+        4.4,
+        1.13
+      ],
+      "color": "D29563",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right4Top",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.5,
+        16
+      ],
+      "size": [
+        1.57,
+        0.43,
+        1.57
+      ],
+      "color": "4B5A5D",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right4Rim",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.23,
+        16
+      ],
+      "size": [
+        1.41,
+        0.14,
+        1.41
+      ],
+      "color": "F2C682",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Right4Light",
+      "kind": "lamp",
+      "position": [
+        7.7,
+        6.09,
+        16
+      ],
+      "size": [
+        0.77,
+        0.77,
+        0.77
+      ],
+      "color": "FFCE6C",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "RightBeam",
+      "kind": "box",
+      "position": [
+        7.7,
+        5.97,
+        4.5
+      ],
+      "size": [
+        0.89,
+        0.48,
+        24
+      ],
+      "color": "5D6460",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightPost",
+      "kind": "box",
+      "position": [
+        2.75,
+        2.47,
+        5.6
+      ],
+      "size": [
+        1.12,
+        4.94,
+        1.43
+      ],
+      "color": "B86042",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightCrown",
+      "kind": "box",
+      "position": [
+        2.75,
+        4.67,
+        5.6
+      ],
+      "size": [
+        1.9,
+        0.49,
+        1.92
+      ],
+      "color": "E9B269",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightStand",
+      "kind": "box",
+      "position": [
+        2.75,
+        0.67,
+        5.6
+      ],
+      "size": [
+        1.8,
+        1.34,
+        2.12
+      ],
+      "color": "516166",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightSconce",
+      "kind": "lamp",
+      "position": [
+        2.75,
+        2.23,
+        4.67
+      ],
+      "size": [
+        0.5,
+        0.94,
+        0.5
+      ],
+      "color": "FFBE62",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "RightBollard",
+      "kind": "pillar",
+      "position": [
+        3.9,
+        0.54,
+        -3.5
+      ],
+      "size": [
+        0.92,
+        1.08,
+        0.92
+      ],
+      "color": "315254",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightBowl",
+      "kind": "lamp",
+      "position": [
+        3.9,
+        1.27,
+        -3.5
+      ],
+      "size": [
+        0.75,
+        0.47,
+        0.75
+      ],
+      "color": "F5AD56",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "RightBox",
+      "kind": "box",
+      "position": [
+        4.46,
+        0.57,
+        1
+      ],
+      "size": [
+        1.81,
+        1.14,
+        2.64
+      ],
+      "color": "416568",
+      "yaw": 23,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightCap",
+      "kind": "box",
+      "position": [
+        4.46,
+        1.18,
+        1
+      ],
+      "size": [
+        1.91,
+        0.09,
+        2.74
+      ],
+      "color": "E0A463",
+      "yaw": 23,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightGate",
+      "kind": "box",
+      "position": [
+        4.29,
+        2.31,
+        14.3
+      ],
+      "size": [
+        2.26,
+        4.62,
+        2.52
+      ],
+      "color": "A85F48",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "RightLine",
+      "kind": "box",
+      "position": [
+        1.72,
+        0.007,
+        1
+      ],
+      "size": [
+        0.105,
+        0.018,
+        22
+      ],
+      "color": "F3CB89",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Lintel",
+      "kind": "box",
+      "position": [
+        0,
+        5.32,
+        5.6
+      ],
+      "size": [
+        7.8,
+        0.84,
+        1.52
+      ],
+      "color": "3C585C",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Entablature",
+      "kind": "box",
+      "position": [
+        0,
+        5.81,
+        5.6
+      ],
+      "size": [
+        8.15,
+        0.23,
+        1.76
+      ],
+      "color": "ECAE61",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Keystone",
+      "kind": "lamp",
+      "position": [
+        0,
+        4.72,
+        5.6
+      ],
+      "size": [
+        0.85,
+        0.76,
+        0.94
+      ],
+      "color": "FBC778",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Plinth",
+      "kind": "pillar",
+      "position": [
+        0,
+        0.42,
+        13.0
+      ],
+      "size": [
+        3.8,
+        0.84,
+        3.7
+      ],
+      "color": "456366",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Column",
+      "kind": "pillar",
+      "position": [
+        0,
+        1.96,
+        13.0
+      ],
+      "size": [
+        1.62,
+        2.4,
+        1.62
+      ],
+      "color": "D59358",
+      "yaw": 0,
+      "solid": true,
+      "asset": ""
+    },
+    {
+      "id": "Signal",
+      "kind": "lamp",
+      "position": [
+        0,
+        3.66,
+        13.0
+      ],
+      "size": [
+        1.42,
+        1.42,
+        1.42
+      ],
+      "color": "79FFEA",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Near",
+      "kind": "mark",
+      "position": [
+        -0.55,
+        1,
+        -0.8
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Crossing",
+      "kind": "mark",
+      "position": [
+        0.61,
+        1,
+        5.6
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    },
+    {
+      "id": "Far",
+      "kind": "mark",
+      "position": [
+        -0.52,
+        1,
+        10.17
+      ],
+      "size": [
+        0.76,
+        1.18,
+        0.76
+      ],
+      "color": "FC931D",
+      "yaw": 0,
+      "solid": false,
+      "asset": ""
+    }
+  ]
+}

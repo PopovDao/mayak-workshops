@@ -3,6 +3,9 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
 import argparse
+import gzip
+import json
+import hashlib
 import re
 import subprocess
 import sys
@@ -40,7 +43,18 @@ def check(tracked):
             raise ValueError(f"Check staged files against Packaging/source-files.txt. Differences: {sorted(delta)}")
     forbidden = re.compile(r"(?i)\b[A-Z]:[\\/]Users[\\/]|-----BEGIN [A-Z ]*PRIVATE KEY-----"
                            r"|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{24,}")
+    assets = json.loads(files["Packaging/character-files.json"].read_text("ascii"))
+    binary = {name for name in files if name.endswith((".glb", ".gz", ".fbx"))}
+    if binary != set(assets):
+        raise ValueError("Review binary asset inventory")
     for name, path in files.items():
+        if name in assets:
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != assets[name]:
+                raise ValueError("Review asset provenance before replacing " + name)
+            if path.suffix == ".gz":
+                json.loads(gzip.decompress(raw))
+            continue
         if path.suffix in (".png", ".ttf"):
             continue
         text = path.read_text("utf-8-sig")

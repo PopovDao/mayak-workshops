@@ -2,20 +2,33 @@
 
 # Mayak Workshops
 
-**Build a level, change the layout and play both versions.** Mayak is a local Windows workbench for Godot, Unity and Unreal Engine. Start with a short playable course, move a gate in the plan, then save a separate version or review an edit in the engine.
+**Preview an animated character, test where the player can start and play a new version of a level.** Mayak is a local Windows workbench for Godot, Unity and Unreal Engine. Use the desktop app, run the same checks in PowerShell or connect a local MCP client.
 
-[**Download for Windows x64**](../../releases/latest) · [First project](START.md) · [Commands and MCP](Documentation/Interface.md) · [Build from source](Documentation/Build.md)
+[**Download Windows x64 · 1.3.0**](https://github.com/PopovDao/mayak-workshops/releases/download/v1.3.0/Mayak-Workshops-1.3.0-windows-x64.zip) · [Release notes and checksum](https://github.com/PopovDao/mayak-workshops/releases/tag/v1.3.0) · [First project](START.md) · [Build from source](Documentation/Build.md)
 
-![Mayak with the Sun Gate course selected, four editor targets and commands for playing, editing and building](Documentation/Home.png)
+![The character workshop with the animated Warden, clip list and geometry checks](Documentation/Characters.png)
 
-## Try it in a minute
+## Start in a minute
 
-1. Open [Releases](../../releases/latest). Under **Assets**, choose the file named `Mayak-Workshops-1.2.0-windows-x64.zip`. The automatically generated source archives require a development setup.
-2. Extract the entire ZIP to a writable local directory, for example `C:\Games\Mayak`. Keep `Mayak.exe`, its `.pck` file, Runtime and the other folders together. The Windows build is unsigned. Check the archive against `SHA256SUMS.txt` before opening it.
-3. Run **Mayak.exe**, select **Godot 3D → Sun Gate**, then press **F5**. Collect the lights. Move with WASD, hold the right mouse button to look, jump with Space and dash with Shift. R restarts the run. Esc returns to the workbench.
-4. Press **F6**. Drag a post, try **Ctrl+Z**, then move it again. Choose **Save version** and play the new route. The original remains available in Projects.
+1. Download the **Windows x64 ZIP** from [Releases](https://github.com/PopovDao/mayak-workshops/releases/latest). Verify the SHA-256 digest with the accompanying `SHA256SUMS.txt`. The executable is unsigned. The GitHub source archives require a development setup.
+2. Extract the entire ZIP into a new writable folder such as `C:\Games\Mayak`. Keep `Mayak.exe`, `Mayak.pck` and the other folders together. Keep existing projects and local settings in a separate backup when upgrading.
+3. Launch **Mayak.exe → Characters**. Select **Ember**, play **Cast** and pause with Space. Scrub the timeline, then press Tab to switch between two costumes at the same point. Try **In game** to judge the silhouette from above.
+4. Return to **Projects → Godot 3D → Sun Gate**. Press **F6 → Start points**, pick a supported position and **Save version**. Press **F5** to play the copy. Use WASD, right-drag to look, Space to jump, Shift to dash, R to restart and Esc to return.
 
-The portable ZIP includes the editor, templates and interpreter for the two Godot examples. The first run creates four starter projects. No AI account is required. Open `Guide.html` locally for an interactive comparison.
+The Windows package includes Godot, export templates, Python and two native extensions. The first run creates four starter projects. The Godot examples and local character preview work offline without an account. Run `.\verify-workshops.cmd` in the extracted folder to check file hashes and compare the sample results. Open `Guide.html` for local instructions and interactive comparisons.
+
+## What changed in 1.3
+
+| Compare a pose | Find a start |
+| --- | --- |
+| [![Ember paused during Cast](Documentation/Ember.png)](Documentation/Character-tools.md) | [![Start points on the Sun Gate plan](Documentation/Start-points.png)](Documentation/Layouts.md) |
+| Inspect a GLB, show bones, step through clips and export a copy. [Character guide](Documentation/Character-tools.md) | Check clearance and support at the current height before trying the route. [Layout guide](Documentation/Layouts.md) |
+
+**Try the Warden in your editor.** The [example package](Characters/Example/IMPORT.txt) includes Godot and Unreal GLBs and a Unity Humanoid FBX. We imported the 52-joint character with 12 clips in all three editors. Making a new FBX requires Blender. The [asset credits](Characters/Notices/Materials.md) cover the body, wardrobe, motion and joint naming. Optional MPFB, Khronos validation and Humanoit Companion setup is separate.
+
+**Where Rust helps.** In 25 paired runs, checking the three sample GLBs took a median of 216 ms with Rust and 474 ms with Python. One small layout command was faster in Python. See the [timings, raw data and repeatable commands](Documentation/Benchmarks.md). Python remains available for both workflows.
+
+![The Projects view with Godot 3D selected](Documentation/Home.png)
 
 ## One design question, two playable answers
 
@@ -69,7 +82,7 @@ The two images above use the same Windows player with and without forward input.
 
 ## Change a level with an assistant
 
-An optional [local MCP server](Documentation/Interface.md#optional-mcp-setup) exposes 13 tools over standard input and output. An assistant can read a layout, propose exact changes, fork a revision, capture a preview or queue a transform proposal. The decision to apply a proposal stays in the editor.
+An optional [local MCP server](Documentation/Interface.md#optional-mcp-setup) exposes 21 tools over standard input and output. An assistant can read a layout, propose exact changes, fork a revision, capture a preview or queue a transform proposal. It can also list characters, inspect rig data, package an import or compare start positions. The decision to apply a proposal stays in the editor.
 
 > Read Atrium. Widen the gate enough for two players to pass. Keep the spawn fixed and show me every object you plan to change. Wait for my review.
 
@@ -86,4 +99,4 @@ Take a **snapshot** in the editor to bring hand adjustments into the next versio
 
 [Report a reproducible issue](../../issues) or [send a contribution](CONTRIBUTING.md). An example layout, an editor compatibility result or a small failing test is especially useful. If Mayak helps your project, a star makes the repository easier to find.
 
-Original code and examples are available under the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled tools, fonts and licenses.
+Original code and examples are available under the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for runtime, font, character and dependency licenses.

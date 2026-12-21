@@ -72,7 +72,7 @@ class Twinmotion:
     def __enter__(self):
         try:
             info = self._send("initialize", {"protocolVersion": VERSION, "capabilities": {},
-                                             "clientInfo": {"name": "Mayak", "version": "1.2.0"}})
+                                             "clientInfo": {"name": "Mayak", "version": "1.3.0"}})
             require(info.get("serverInfo", {}).get("name") == "Twinmotion"
                     and info.get("protocolVersion") == VERSION, "Expected Twinmotion 2027.1 on the local port")
             self._send("notifications/initialized", notify=True)

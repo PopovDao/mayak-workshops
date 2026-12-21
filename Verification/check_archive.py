@@ -11,9 +11,13 @@ from zipfile import ZipFile
 ROOT = "Mayak-Workshops/"
 LIMIT = 2 * 1024**3
 REQUIRED = {"Mayak.exe", "Mayak.pck", "README.md", "Guide.html", "studio.cmd", "studio/tool.py",
+            "open-characters.cmd", "characters.cmd", "verify-workshops.cmd", "variants.cmd",
+            "Characters/Library/Warden-Motion.glb", "Characters/Library/Warden.glb",
+            "Characters/Library/Warden-ember.glb", "Characters/Guide.html", "Characters/verify.py",
+            "Characters/workshop.py", "Characters/server.py", "Variants/grid.py", "Variants/plans.py",
             "Runtime/Python/python.exe", "Runtime/Templates/windows_release_x86_64.exe"}
 EXCLUDE = {"projects", "reports", "assets", "cache", "builds", "local", ".git", ".godot",
-           "__pycache__", ".venv", "mayak.local.json", ".env"}
+           "__pycache__", ".venv", "mayak.local.json", "characters.local.json", ".env", "inbox", "captures", "results", "target"}
 
 
 def ensure(test, message):

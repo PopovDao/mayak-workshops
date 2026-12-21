@@ -10,6 +10,8 @@ The MIT license in [LICENSE](LICENSE) covers the original Mayak Workshops code, 
 | Golos Text | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/golostext) | [SIL Open Font License](Hub/Licenses/GolosText-OFL.txt) |
 | Godot notices | [Godot](https://godotengine.org/license/) | [MIT](Hub/Licenses/Godot-LICENSE.txt) and [third-party copyright and licenses](Hub/Licenses/Godot-COPYRIGHT.txt) |
 
+The [Warden source record](Characters/Notices/Materials.md) lists the CC0 body, wardrobe, motions, original work and [MIT joint mappings](Characters/Notices/Humanoit.txt) used by the character workshop. The engine examples and screenshots contain the same sample.
+
 The fonts and their notices also travel with generated Godot projects under `Templates/common`. Keep the notices with redistributed builds. The level screenshots show the included sample geometry and the output of the named engine.
 
 ## Additional files in the portable Windows download
@@ -18,7 +20,9 @@ The fonts and their notices also travel with generated Godot projects under `Tem
 - [CPython 3.14.11 embeddable distribution](https://www.python.org/downloads/release/python-31411/) for Windows x64. The original [Python notices](Documentation/Licenses/Python-3.14.11.txt) are also present at `Runtime/Python/LICENSE.txt`. The only configuration change to the embedded interpreter is the isolated module path in `python314._pth`.
 - The embedded interpreter includes libraries such as [OpenSSL](Documentation/Licenses/OpenSSL-3.5.10.txt), [zlib-ng](Documentation/Licenses/zlib-ng-2.2.5.txt) and [Zstandard](Documentation/Licenses/zstd-1.6.0.txt). The links contain additional license texts. See the [upstream dependency versions](https://github.com/python/cpython/blob/v3.14.11/PCbuild/get_externals.bat).
 
-The release builder verifies the official downloads and the extracted Windows template against pinned SHA-256 digests. See [the packaging script](Packaging/build_windows.py). The archive does not include Unity, Unreal Engine, Blender, Twinmotion, a model, the optional MCP SDK or any editor license. Obtain those separately under their respective terms.
+- The two optional Python extensions are built with Rust 1.99.1. See [Cargo dependency licenses](Documentation/Licenses/Rust-dependencies.txt) and [Rust standard library notices](Documentation/Licenses/Rust-library.html). The library notice uses HTTPS links and an English document language tag.
+
+The release builder verifies the official downloads and the extracted Windows template against pinned SHA-256 digests. See [the packaging script](Packaging/build_windows.py). The archive does not include Unity, Unreal Engine, Blender, MPFB, Twinmotion, Humanoit Companion, AI model weights, the optional MCP SDK or any editor license. Obtain those separately under their respective terms.
 
 ## Your projects
 

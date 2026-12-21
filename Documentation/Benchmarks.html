@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance measurements · Mayak Workshops</title><link rel="icon" href="../Hub/art/mark.svg"><link rel="stylesheet" href="guide.css"></head><body>
+<header><nav><a class="brand" href="../Guide.html"><img src="../Hub/art/mark.svg" alt=""><b>Mayak Workshops</b></a><div class="group"><a href="#end-to-end-requests">Requests</a><a href="#where-time-goes">Timings</a><a href="#repeat-the-tests">Repeat</a></div></nav></header>
+<main class="reference"><h1 id="mayak-13-measurements">Mayak 1.3 measurements</h1>
+<p>What changes the time you wait after a click? Checking three character files was 2.19 times as fast with Rust in this run. On a small layout, interpreter and process startup took more time than most of the geometry work. The release keeps both implementations.</p>
+<h2 id="end-to-end-requests">End-to-end requests</h2>
+<p>These are wall-clock medians in milliseconds on one Windows x64 computer with an Intel Core Ultra 9 275HX. The tests used embedded CPython 3.14.11 and release-mode Rust 1.99.1 extensions. Lower is better. Each row has 25 measured pairs. The order alternates and the initial warm-up pair is excluded. Files may be in the OS cache. No editor or rendering time is included.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th align="right">Python</th>
+<th align="right">Rust</th>
+<th>What the timer covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspect three Warden files, 10,840,724 bytes</td>
+<td align="right">473.95</td>
+<td align="right">216.39</td>
+<td>Windows command, interpreter startup, file checks and JSON decoding</td>
+</tr>
+<tr>
+<td>Sample 192 starts, 73 objects</td>
+<td align="right">140.35</td>
+<td align="right">128.51</td>
+<td>Grid worker process through decoded reply</td>
+</tr>
+<tr>
+<td>Sample 192 starts, 500 objects</td>
+<td align="right">239.68</td>
+<td align="right">151.70</td>
+<td>Same worker on an expanded copy</td>
+</tr>
+<tr>
+<td>Compare 128 start edits, 73 objects</td>
+<td align="right">176.21</td>
+<td align="right">172.68</td>
+<td>Windows command through decoded report</td>
+</tr>
+<tr>
+<td>Compare 128 start edits, 500 objects</td>
+<td align="right">247.19</td>
+<td align="right">193.57</td>
+<td>Same command on an expanded copy</td>
+</tr>
+</tbody>
+</table></div>
+<p>All pairs produced matching results after excluding timing and backend labels. The smaller grid finished faster with Rust in 19 of 25 pairs. The larger grid did so in all 25. The 73-object layout is the stock Atrium. The 500-object layout is a deterministic synthetic stress test, including placements that trigger warnings. These measurements say nothing about in-game FPS.</p>
+<h2 id="where-time-goes">Where time goes</h2>
+<p>The batch planner test uses the same validated scene for independent edits. Each request includes checks, conversion, revision hashes, spawn warnings and differences. The original one-edit-at-a-time method is kept as a reference. It is much slower for batches, so the table compares the two optimized paths.</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th align="right">Python, ms</th>
+<th align="right">Rust, ms</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128 start edits on 73 objects</td>
+<td align="right">9.24</td>
+<td align="right">2.57</td>
+<td>In memory, 21 runs per path</td>
+</tr>
+<tr>
+<td>128 start edits on 500 objects</td>
+<td align="right">87.16</td>
+<td align="right">16.00</td>
+<td>In memory, 21 runs per path</td>
+</tr>
+<tr>
+<td>128 gate edits on 73 objects</td>
+<td align="right">14.55</td>
+<td align="right">10.51</td>
+<td>In memory, 21 runs per path</td>
+</tr>
+<tr>
+<td>One gate edit on 73 objects</td>
+<td align="right">132.45</td>
+<td align="right">146.89</td>
+<td>New Python process, 15 runs per path</td>
+</tr>
+<tr>
+<td>128 gate edits on 73 objects</td>
+<td align="right">215.47</td>
+<td align="right">232.77</td>
+<td>New Python process, 15 runs per path</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some cold calls were faster in Python. This includes the 128-gate command on this machine. Automatic planning favors Python below eight patches. For larger batches it tries the native module when compatible. You can force <code>--backend python</code> for a particular workload. Raw timings and reference results are in <a href="Benchmark-data.json">the measurement data</a>. Expect timings to vary by machine and workload.</p>
+<h2 id="repeat-the-tests">Repeat the tests</h2>
+<p>Use a fresh Windows x64 release containing the two native extensions, an unchanged Atrium and an empty output location. Use a simple writable path without shell metacharacters. These commands create three local JSON reports and leave the saved layout unchanged.</p>
+<pre><code class="language-powershell">.\studio.cmd seed
+.\verify-workshops.cmd
+$py = &quot;.\Runtime\Python\python.exe&quot;
+&amp; $py -B Characters\Tests\command_time.py inspect-times.json Characters\Library\Warden-Motion.glb Characters\Library\Warden-ember.glb Characters\Library\Warden.glb --runs 25
+&amp; $py -B Variants\Tests\requests_time.py --out request-times.json --repeat 25
+&amp; $py -B Variants\Tests\benchmark.py layout-times.json --repeat 21 --classic 21 --cli 15
+</code></pre>
+<p>The first test alternates explicit backends. The second creates two temporary workspaces with the same source, one with the Rust module and one without. The third rotates the order of the reference, Python and Rust paths. Each test stops if the implementations disagree. Choose fresh report filenames for a second run.</p>
+<p>Read the <a href="Character-tools.html">character setup</a>, <a href="Layouts.html">layout guide</a> and <a href="Build.html">build instructions</a> for details.</p></main><footer><a href="../Guide.html">← Offline guide</a><a href="#">Back to top ↑</a></footer></body></html>
